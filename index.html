@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workforce deployment guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#faf6ee;--panel:#ffffff;--ink:#0e3c3c;--body:#2d3748;
+--muted:#6b7280;--line:#e7e0d2;--soft:#f3eee3;
+--green:#07c799;--green2:#11ab85;--orange:#ffa12f;--pink:#ff6f94;--teal:#0e3c3c;--teal2:#135050}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5.2vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+a{color:var(--ink);text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:2px;font-weight:500}
+button{font:inherit;cursor:pointer}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);color:var(--ink);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}
+code.cp{cursor:copy}
+code.cp:hover{outline:2px solid var(--green)}
+.cpb{border:0;background:var(--teal);color:#fff;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;margin-left:6px;vertical-align:1px}
+:root[data-theme=dark] .cpb{background:var(--green);color:var(--teal)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cpb{background:var(--green);color:var(--teal)}}
+.test{background:var(--orange);color:var(--teal);text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:17px}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--teal);display:grid;place-items:center}
+.chip{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{border:1.5px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;text-decoration:none}
+.pill.on{background:var(--ink);color:var(--bg)}
+nav.rail{max-width:1180px;margin:0 auto;padding:0 20px 10px;display:flex;gap:6px;overflow-x:auto}
+nav.rail a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:6px 10px 6px 6px;border-radius:999px;min-height:36px}
+nav.rail a b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:12px}
+nav.rail a.on{color:var(--ink);background:var(--soft)}
+nav.rail a.on b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.rail a.ok b{background:var(--green);border-color:var(--green);color:var(--teal)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.lede{font-size:18px;max-width:62ch;color:var(--body)}
+.muted{color:var(--muted)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:6px 0 34px}
+.cardset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:var(--teal);padding:16px;border-radius:22px}
+@media(max-width:820px){.cardset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pnl{background:#fffdf8;border-radius:14px;padding:10px 10px 12px;border:3px solid transparent;animation:hl 8s infinite both}
+.pnl:nth-child(2){animation-delay:2s}.pnl:nth-child(3){animation-delay:4s}.pnl:nth-child(4){animation-delay:6s}
+@keyframes hl{0%,24%{border-color:var(--green)}26%,100%{border-color:transparent}}
+.pnl svg{display:block;width:100%;height:auto}
+.pnl p{margin:6px 2px 0;color:var(--teal);font-weight:600;font-size:14px;line-height:1.3}
+.pnl p small{display:block;font-weight:400;color:#4b5563;font-size:12.5px}
+a.pnl{text-decoration:none;color:inherit;display:block}a.pnl:hover p{text-decoration:underline}
+.pnl p{font-size:16px!important}
+.r1doc{animation:r1 8s infinite both}
+@keyframes r1{0%,2%{transform:translateY(-58px);opacity:0}5%{opacity:1}16%,100%{transform:translateY(0);opacity:1}}
+.k2dot{animation:k2 8s infinite both;opacity:0}
+@keyframes k2{0%,26%{transform:translate(0,0);opacity:0}28%{opacity:1}42%{transform:translate(var(--dx),var(--dy));opacity:1}45%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2ok{animation:k2ok 8s infinite both}
+@keyframes k2ok{0%,56%{opacity:0}60%,100%{opacity:1}}
+.k2pc{animation:k2pc 8s infinite both;opacity:0}
+@keyframes k2pc{0%,40%{transform:translate(0,0);opacity:0}43%{transform:translate(0,0);opacity:1}55%{transform:translate(var(--dx),var(--dy));opacity:1}59%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.r3pop{transform-box:fill-box;transform-origin:90% 0;animation:r3 8s infinite both}
+@keyframes r3{0%,52%{transform:scale(0);opacity:0}57%{transform:scale(1.06);opacity:1}60%,100%{transform:scale(1);opacity:1}}
+.r3row{animation:r3r 8s infinite both}
+@keyframes r3r{0%,63%{opacity:0}67%,100%{opacity:1}}
+.r3dot{transform-box:fill-box;transform-origin:center;animation:r3d 1.6s infinite}
+@keyframes r3d{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.r4on{fill:#07c799}
+.r4c1{animation:r4a 8s infinite both}.r4c2{animation:r4b 8s infinite both}.r4c3{animation:r4c 8s infinite both}
+@keyframes r4a{0%,76%{fill:#fff}79%,100%{fill:#07c799}}
+@keyframes r4b{0%,82%{fill:#fff}85%,100%{fill:#07c799}}
+@keyframes r4c{0%,88%{fill:#fff}91%,100%{fill:#07c799}}
+.r4ok{transform-box:fill-box;transform-origin:center;animation:r4o 8s infinite both}
+@keyframes r4o{0%,92%{transform:scale(0)}96%{transform:scale(1.25)}99%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pnl,.r1doc,.k2dot,.k2ok,.r3pop,.r3row,.r3dot,.r4c1,.r4c2,.r4c3,.r4ok{animation:none!important}.r4c1,.r4c2,.r4c3{fill:#07c799}}
+/* sections */
+.band{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px;margin:0 0 36px}
+.how{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.how .it{display:flex;align-items:center;gap:12px;flex:1 1 200px}
+.how .it svg{flex:none;width:58px;height:58px}
+.how .op{font-size:28px;font-weight:700;color:var(--green2)}
+.how b{color:var(--ink);display:block}
+.flow{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.flow li{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.flow li b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px}
+.flow li svg{width:34px;height:34px;flex:none;margin-left:auto}
+svg{flex-shrink:0}
+.cautions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 0 30px}
+.caution{background:var(--panel);border:2px solid var(--ink);border-radius:16px;padding:14px}
+.caution svg{width:72px;height:56px;display:block;margin-bottom:6px}
+.caution b{color:var(--ink);display:block;font-size:16px}
+.caution span{font-size:14px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--teal);border:0;border-radius:999px;padding:13px 24px;font-weight:700;font-size:16px;text-decoration:none;min-height:48px}
+.cta.alt{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+/* path picker */
+.q{margin:26px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.opt{text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px;color:var(--body);display:flex;flex-direction:column;gap:6px;border-top:8px solid var(--c,var(--teal))}
+.opt .ot{display:flex;align-items:center;gap:10px}.olg{flex:none;width:30px;height:30px}.olg svg{display:block;width:100%;height:100%}
+.opt b{color:var(--ink);font-size:18px}
+.opt small{color:var(--muted);font-size:13.5px;line-height:1.45}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--green)}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+.note{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:12px}
+/* step pages */
+.shead{display:flex;gap:16px;align-items:center;margin-bottom:10px}
+.shead svg{width:64px;height:64px;flex:none}
+.shead .n{font-size:13px;font-weight:600;color:var(--green2);text-transform:none}
+.ctx{display:inline-flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.ctx span{background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600}
+.sub{margin:30px 0 12px;padding-top:6px;border-top:2px solid var(--ink)}
+.para{max-width:78ch;margin:10px 0}
+.li{margin:4px 0 4px 18px;max-width:78ch}
+.li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin:0 10px 2px -17px}
+.codeblk{position:relative;margin:12px 0;background:#0e3c3c;border-radius:12px}
+.codeblk pre{margin:0;overflow-x:auto;padding:16px;padding-top:40px}
+.codeblk code{background:none;color:#e9f5f2;padding:0;font-size:12.5px;white-space:pre}
+.codeblk .cpb{position:absolute;top:8px;right:8px;background:var(--green);color:var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--ink);background:var(--soft)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.card .cid{grid-row:span 3;font-weight:700;color:var(--ink);font-size:13px;background:var(--soft);border-radius:10px;padding:6px 8px;height:max-content;min-width:64px;text-align:center}
+.card .who{font-size:12.5px;font-weight:600;color:var(--green2)}
+.card .exp{background:var(--soft);border-left:4px solid var(--green);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:15px}
+.card .exp > b:first-child{display:block;color:var(--ink);font-size:12.5px}
+.card .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.card .btns button{min-height:44px;border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.card .btns .ok{background:var(--ink);color:var(--bg)}
+.card.done{opacity:.72}
+.card.done .cid{background:var(--green);color:var(--teal)}
+.card.done .act,.card.done .exp,.card.done details{display:none}
+.card.done .btns .ok{display:none}
+.card.done .btns .no{border:0;padding:0;min-height:0;font-weight:500;text-decoration:underline}
+.card .sum{display:none;font-weight:500;color:var(--ink)}
+.card.done .sum{display:block}
+.card.now{border:2px solid var(--ink);padding:22px 24px;font-size:17px;box-shadow:0 10px 30px rgba(14,60,60,.08);animation:cin .35s ease-out}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.card.now{animation:none}}
+.card:focus{outline:none}.card.now:focus-visible{box-shadow:0 0 0 3px var(--green)}
+.card .cid{grid-row:1 / span 9;align-self:start}.card > :not(.cid){grid-column:2}
+.card.done .cid{grid-row:1}.card.done .sum{grid-column:2}
+@media(max-width:600px){.card > :not(.cid){grid-column:1}.card .cid{grid-row:auto}.card.done .sum{grid-column:2}}
+.scr{margin:12px 0 4px;background:#f3eee3;border-radius:14px;padding:10px}
+.scrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:2px 4px 8px;font-size:14px;color:var(--muted)}.scrh b{color:var(--ink);font-size:15px}
+.scrnw{display:flex;flex-direction:column;align-items:center;gap:3px}.scrnl{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.scrv{max-width:620px}.scrv svg{display:block;width:100%;height:auto;background:#fff;border-radius:10px}
+.scr figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 4px 0;font-size:15px}
+.scrc{flex:1 1 260px;color:var(--ink)}.scrn{display:flex;align-items:center;gap:4px}
+.scr small{flex-basis:100%;color:var(--muted);font-size:12.5px}
+.sb{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;min-width:36px;height:36px;font-weight:700}
+.sd{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;padding:0;margin:0 2px}.sd.on{background:var(--ink)}
+.cur{animation:curm 1s cubic-bezier(.4,0,.2,1) both}
+@keyframes curm{from{transform:translate(var(--fx),var(--fy))}to{transform:translate(var(--tx),var(--ty))}}
+.rip{transform-box:fill-box;transform-origin:center;animation:rip 1.6s ease-out 1s both}
+@keyframes rip{0%{opacity:0;transform:scale(.3)}20%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.hlb{animation:hlb 1.4s ease-in-out 1s infinite both}
+@keyframes hlb{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none;transform:translate(var(--tx),var(--ty))}.rip{display:none}.hlb{animation:none}}
+.donelist{margin:8px 0}.donelist summary{cursor:pointer;font-weight:600;color:var(--ink);background:#e3f7f0;border-radius:999px;padding:8px 16px;display:inline-block;font-size:14px;min-height:40px}
+.card.done{padding:8px 14px;margin:6px 0;align-items:center}
+.card.done .cid{grid-row:auto}
+.card.done .btns{margin:0;grid-column:3;grid-row:1}
+.card.done{grid-template-columns:auto minmax(0,1fr) auto}
+ol.subs{margin:2px 0 0;padding-left:22px}ol.subs li{margin:4px 0;padding-left:4px}ol.subs li::marker{font-weight:700;color:var(--green2)}
+.ifs{background:#fff4e2;border-left:4px solid var(--orange);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:15px}.ifs ul{margin:4px 0 0;padding-left:18px}.ifs > b{display:block;color:var(--ink);font-size:12.5px}
+.ask-q{font-size:20px;margin:0 0 10px}.lbl{display:block;font-size:12.5px;color:var(--ink)}
+.cnt{margin:0 0 10px;font-size:14px}.lnk{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--green);font-size:14px}
+.ifs,.exp{grid-column:2}
+@media(max-width:600px){.ifs,.exp{grid-column:1}.card.done{grid-template-columns:auto minmax(0,1fr) auto}}
+.help{grid-column:2;background:#fff4e2;border:2px solid var(--orange);border-radius:12px;padding:10px 14px;margin-top:8px;color:#3a2a10}
+:root[data-theme=dark] .help{background:#2b2512;color:#f6e6c8}
+.help .tr{border-top:1px solid rgba(0,0,0,.12);padding:8px 0}
+.help .tr:first-of-type{border-top:0}
+.help .tr b{display:block}
+details.ref{grid-column:2;margin-top:8px;font-size:14px;background:var(--soft);border-radius:10px;padding:6px 12px}
+details.ref summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.ask{display:inline-block;background:var(--orange);color:var(--teal);font-weight:600;font-size:13px;border-radius:6px;padding:1px 8px;margin:2px 0}
+.navb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.passes{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.passes span{background:var(--green);color:var(--teal);border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px}
+.progress{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;margin:6px 0 4px;max-width:360px}
+.progress i{display:block;height:100%;background:var(--green)}
+@media(max-width:600px){.card{grid-template-columns:minmax(0,1fr)}.card .cid{grid-row:auto;justify-self:start}.help,details.ref{grid-column:1}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600;color:var(--ink)}}
+.card .hl{font-size:20px;margin:2px 0 4px;color:var(--ink);line-height:1.3}
+.card .see{margin:4px 0 0;font-size:15px;background:var(--soft);border-left:4px solid var(--green);border-radius:8px;padding:8px 12px}
+.howbox{grid-column:2;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.endb{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.skip{align-self:center;color:var(--muted);font-size:14px}
+.cpl{font-size:13px;font-weight:600;color:var(--ink);margin-top:10px}
+.howbox .codeblk{margin:4px 0 8px}
+@media(max-width:600px){.howbox{grid-column:1}}
+/* ===== glass + neumorphic layer ===== */
+body{background:radial-gradient(900px 520px at 6% -8%,rgba(7,199,153,.17),transparent 62%),radial-gradient(720px 520px at 104% 8%,rgba(255,161,47,.14),transparent 62%),radial-gradient(860px 620px at 50% 112%,rgba(19,80,80,.13),transparent 62%),var(--bg);background-attachment:fixed}
+header.top{background:rgba(250,246,238,.72);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid rgba(14,60,60,.08)}
+#prog{height:4px;background:rgba(14,60,60,.07)}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#07c799,#11ab85);border-radius:0 4px 4px 0;transition:width .45s ease}
+#mstep{display:none;max-width:1180px;margin:0 auto;padding:0 20px 10px;align-items:center;justify-content:space-between;gap:10px}
+#mstepl{font-weight:700;color:var(--ink);font-size:15px}
+#mstepb{border:0;border-radius:999px;min-height:44px;padding:8px 16px;font-weight:600;font-size:14px;color:var(--ink);background:#f7f2e8;box-shadow:4px 4px 10px rgba(14,60,60,.12),-4px -4px 10px rgba(255,255,255,.95)}
+@media(max-width:600px){nav.rail{display:none;flex-wrap:wrap}header.top.open nav.rail{display:flex}#mstep{display:flex}}
+.shead .n{color:var(--teal2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+ol.subs li::marker{color:var(--ink)}
+/* glass surfaces */
+.card,.opt,.note,.resume,.donecard,.scr,.scroll table{background:rgba(255,253,248,.62);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.78);box-shadow:10px 12px 28px rgba(14,60,60,.09),-8px -8px 22px rgba(255,255,255,.8),inset 0 1px 0 rgba(255,255,255,.95)}
+.card{border-radius:22px}
+.card.now{border:1px solid rgba(255,255,255,.9);max-width:800px;padding:26px 30px;font-size:17px;box-shadow:16px 20px 44px rgba(14,60,60,.13),-10px -10px 26px rgba(255,255,255,.9),inset 0 1px 0 #fff}
+.card .hl{font-size:22px;line-height:1.3;max-width:62ch}
+.card.now ol.subs li{line-height:1.65;max-width:68ch}
+.card .inl{margin:2px 0 0;max-width:68ch}
+.card .cid{background:#f1ebdf;box-shadow:inset 2px 2px 5px rgba(14,60,60,.12),inset -2px -2px 5px #fff;border-radius:12px}
+.card.done{max-width:800px;opacity:1;background:rgba(255,253,248,.45);box-shadow:4px 5px 12px rgba(14,60,60,.06),-4px -4px 10px rgba(255,255,255,.7)}
+.card.done .sum{color:#3e5a5a}
+.card.done .cid{background:var(--green);box-shadow:inset 1px 1px 3px rgba(0,0,0,.12)}
+.card.done .btns .no{padding:8px 12px!important;min-height:40px!important;box-shadow:none!important;background:transparent!important}
+.donelist summary{background:rgba(227,247,240,.8);box-shadow:4px 4px 10px rgba(14,60,60,.08),-4px -4px 10px rgba(255,255,255,.9)}
+.card .see{background:rgba(227,247,240,.75);border-left:4px solid var(--green);border-radius:10px;max-width:68ch}
+/* neumorphic buttons */
+.card .btns button{border:0;background:#f7f2e8;color:var(--ink);box-shadow:5px 5px 12px rgba(14,60,60,.13),-5px -5px 12px rgba(255,255,255,.95);transition:transform .12s ease,box-shadow .12s ease}
+.card .btns button:active{transform:translateY(1px);box-shadow:inset 3px 3px 8px rgba(14,60,60,.16),inset -3px -3px 8px rgba(255,255,255,.9)}
+.card .btns .ok{background:var(--green);color:var(--teal);box-shadow:0 8px 18px rgba(7,199,153,.28)}
+.card .btns .ok:active{transform:translateY(1px);box-shadow:0 3px 8px rgba(7,199,153,.22)}
+.card .btns [data-act=fix]{background:#fff0f4;color:#9e1f44;box-shadow:inset 0 0 0 1.5px #ff6f94,4px 4px 10px rgba(255,111,148,.14),-4px -4px 10px rgba(255,255,255,.9)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.help{background:rgba(255,240,244,.85);border:1.5px solid #ff6f94;border-radius:14px;color:#5c1229;max-width:68ch}
+.help > b{color:#9e1f44}
+.cta{box-shadow:0 10px 24px rgba(7,199,153,.28);transition:transform .12s ease,box-shadow .12s ease}
+.cta:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(7,199,153,.22)}
+.cta.alt{border:0;background:#f7f2e8;box-shadow:5px 5px 12px rgba(14,60,60,.13),-5px -5px 12px rgba(255,255,255,.95)}
+.cta.alt:active{box-shadow:inset 3px 3px 8px rgba(14,60,60,.16),inset -3px -3px 8px rgba(255,255,255,.9)}
+.cta.warn{background:#fff0f4;color:#9e1f44;box-shadow:inset 0 0 0 1.5px #ff6f94}
+/* picker */
+.opt{border-radius:20px;border-top:1px solid rgba(255,255,255,.78);transition:transform .15s ease,box-shadow .15s ease}
+.opt:hover{transform:translateY(-2px)}
+.opt[aria-pressed=true]{box-shadow:inset 4px 4px 10px rgba(14,60,60,.12),inset -4px -4px 10px rgba(255,255,255,.9),0 0 0 2.5px var(--green);transform:none}
+.note{border-radius:14px}
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-radius:18px;padding:12px 14px 12px 18px;margin:16px 0;font-size:15px}
+/* hero spotlight */
+.cardset{background:linear-gradient(135deg,#0e3c3c,#135050);border-radius:26px;box-shadow:0 22px 50px rgba(14,60,60,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+.pnl{animation:spot 8s infinite;opacity:.9;background:rgba(255,253,248,.95);border-radius:18px;transition:opacity .3s}
+@keyframes spot{0%,24%{opacity:1;transform:translateY(-5px);border-color:#07c799;box-shadow:0 16px 30px rgba(0,0,0,.28)}27%,100%{opacity:.9;transform:none;border-color:transparent;box-shadow:none}}
+.pnl:hover{opacity:1}
+@media (prefers-reduced-motion:reduce){.pnl{opacity:1;animation:none!important}}
+/* slideshow */
+.scr{border-radius:18px}
+.sd{display:none}
+.sb{min-width:44px;height:44px;border:0;background:#f7f2e8;box-shadow:4px 4px 10px rgba(14,60,60,.13),-4px -4px 10px rgba(255,255,255,.95);font-size:18px}
+.sb:active{box-shadow:inset 3px 3px 7px rgba(14,60,60,.16),inset -3px -3px 7px rgba(255,255,255,.9)}
+.scrn{gap:10px}
+/* completion */
+.donecard{max-width:640px;margin:24px auto 0;text-align:center;border-radius:28px;padding:36px 28px 28px}
+.donecard h1{font-size:clamp(26px,4vw,38px);margin:4px 0 10px}
+.donecard .n{color:var(--teal2);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12.5px}
+.donecard .lede{margin:0 auto 16px}
+.donecard .passes{justify-content:center}
+.donebtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 10px}
+.bigcheck{width:84px;height:84px;margin:0 auto 10px;border-radius:50%;box-shadow:0 12px 28px rgba(7,199,153,.35);animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+.bigcheck svg{display:block;width:100%;height:100%}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.small{font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.bigcheck{animation:none}.opt:hover{transform:none}}
+.scroll table{border-radius:16px;overflow:hidden}
+.startover{border:0;border-radius:999px;min-height:36px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--ink);background:#f7f2e8;box-shadow:3px 3px 8px rgba(14,60,60,.12),-3px -3px 8px rgba(255,255,255,.95)}
+.startover.warn{background:#fff0f4;color:#9e1f44;box-shadow:inset 0 0 0 1.5px #ff6f94}
+button[data-act="how"]{box-shadow:inset 0 0 0 2px #07c799,0 0 0 0 rgba(7,199,153,.4);animation:howpulse 2.8s ease-in-out infinite}
+button[data-act="how"][aria-expanded="true"]{animation:none;box-shadow:inset 0 0 0 2px #07c799}
+@keyframes howpulse{0%,100%{box-shadow:inset 0 0 0 2px #07c799,0 0 0 0 rgba(7,199,153,.6),0 0 6px rgba(7,199,153,.25)}50%{box-shadow:inset 0 0 0 2px #07c799,0 0 0 9px rgba(7,199,153,.12),0 0 18px rgba(7,199,153,.45)}}
+@media (prefers-reduced-motion:reduce){button[data-act="how"]{animation:none}}
+#prog{position:relative;height:16px;background:none}
+#prog::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;background:rgba(14,60,60,.08)}
+#prog i{position:absolute;left:0;top:6px;height:4px;width:0;background:linear-gradient(90deg,#07c799,#11ab85);border-radius:0 4px 4px 0;transition:width .5s ease}
+#prog .pd{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fffdf8;box-shadow:inset 0 0 0 2px rgba(14,60,60,.22);transition:background .4s,box-shadow .4s}
+#prog .pd.on{background:#07c799;box-shadow:inset 0 0 0 2px #07c799}
+#prog .pd.cur{box-shadow:inset 0 0 0 2px #0e3c3c,0 0 0 4px rgba(7,199,153,.28)}
+.sintro{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start;margin:0 0 18px}
+.sintro .lede{margin:0}
+.sart{background:rgba(255,253,248,.9);border-radius:18px;padding:10px;box-shadow:6px 8px 18px rgba(14,60,60,.08),-4px -4px 12px rgba(255,255,255,.8)}
+.sart svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.sintro{grid-template-columns:1fr;gap:14px}.sart{max-width:190px}}
+.sart .r1doc{animation:s1 4.5s infinite both}
+@keyframes s1{0%,6%{transform:translateY(-58px);opacity:0}14%{opacity:1}40%,88%{transform:translateY(0);opacity:1}100%{transform:translateY(0);opacity:0}}
+.sart .k2dot{animation:s2 4.5s infinite both}
+@keyframes s2{0%,4%{transform:translate(0,0);opacity:0}8%{opacity:1}30%{transform:translate(var(--dx),var(--dy));opacity:1}35%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2pc{animation:s2pc 4.5s infinite both}
+@keyframes s2pc{0%,36%{transform:translate(0,0);opacity:0}40%{transform:translate(0,0);opacity:1}60%{transform:translate(var(--dx),var(--dy));opacity:1}65%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2ok{animation:s2ok 4.5s infinite both}
+@keyframes s2ok{0%,62%{opacity:0}67%,92%{opacity:1}100%{opacity:0}}
+.sart .r3pop{animation:s3 5s infinite both}
+@keyframes s3{0%,8%{transform:scale(0);opacity:0}18%{transform:scale(1.06);opacity:1}24%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.sart .r3row{animation:s3r 5s infinite both}
+@keyframes s3r{0%,36%{opacity:0}44%,90%{opacity:1}100%{opacity:0}}
+.sart .r4c1{animation:s4a 5s infinite both}.sart .r4c2{animation:s4b 5s infinite both}.sart .r4c3{animation:s4c 5s infinite both}
+@keyframes s4a{0%,14%{fill:#fff}20%,90%{fill:#07c799}100%{fill:#fff}}
+@keyframes s4b{0%,34%{fill:#fff}40%,90%{fill:#07c799}100%{fill:#fff}}
+@keyframes s4c{0%,54%{fill:#fff}60%,90%{fill:#07c799}100%{fill:#fff}}
+@media (prefers-reduced-motion:reduce){.sart *{animation:none!important}.sart .r4c1,.sart .r4c2,.sart .r4c3{fill:#07c799}.sart .k2dot,.sart .k2pc{opacity:0}}
+@media (prefers-reduced-motion:reduce){.k2pc{animation:none!important;opacity:0}}
+.brand{gap:10px}.brand .fsm{flex:none;display:block}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1}.brand .bt b{font-size:16px;letter-spacing:-.01em}.brand .bt small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.eyebrow{display:inline-block;margin:4px 0 10px;padding:5px 12px;border-radius:999px;background:rgba(7,199,153,.14);color:#0b6b55;font-size:13px;font-weight:600;letter-spacing:.02em}
+.ovtop h1{margin-top:0}
+.before{margin:20px 0 6px;padding:18px 20px;border-radius:20px;background:rgba(255,253,248,.62);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:8px 10px 24px rgba(14,60,60,.08),-6px -6px 16px rgba(255,255,255,.85)}
+.before h2{font-size:18px;margin:0 0 10px}
+.before ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.before li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.before .bk{flex:none;width:22px;height:22px;border-radius:50%;background:#07c799;color:#0e3c3c;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+@media(max-width:600px){.before ul{grid-template-columns:1fr}}
+.ovcta{justify-content:flex-start;margin:16px 0 30px;border-top:0;padding-top:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+div.pnl{cursor:default}
+.wfis{margin:10px 0 30px}
+a.ext{font-weight:600;color:#0b6b55}
+nav.rail a.lock{opacity:.5}
+.k2rule{animation:k2r 8s infinite both;opacity:0}
+@keyframes k2r{0%,22%{transform:translate(0,0);opacity:0}25%{transform:translate(0,0);opacity:1}36%{transform:translate(var(--dx),var(--dy));opacity:1}39%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2l2{animation:k2l 8s infinite both;opacity:0}
+@keyframes k2l{0%,37%{opacity:0}40%,57%{opacity:1}61%,100%{opacity:0}}
+.k2logo{animation:k2g 8s infinite both;opacity:0}
+@keyframes k2g{0%,40%{transform:translate(0,0);opacity:0}42%{transform:translate(0,0);opacity:1}53%{transform:translate(var(--dx),var(--dy));opacity:1}55%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2inst{animation:k2i 8s infinite both;opacity:0}
+@keyframes k2i{0%,53%{opacity:0;transform:scale(.6)}57%{opacity:1;transform:scale(1.08)}60%,95%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.k2inst{transform-box:fill-box;transform-origin:center}
+.sart .k2rule{animation:s2r 4.5s infinite both}
+@keyframes s2r{0%,3%{transform:translate(0,0);opacity:0}7%{transform:translate(0,0);opacity:1}27%{transform:translate(var(--dx),var(--dy));opacity:1}31%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2l2{animation:s2l 4.5s infinite both}
+@keyframes s2l{0%,30%{opacity:0}35%,66%{opacity:1}72%,100%{opacity:0}}
+.sart .k2logo{animation:s2g 4.5s infinite both}
+@keyframes s2g{0%,34%{transform:translate(0,0);opacity:0}38%{transform:translate(0,0);opacity:1}58%{transform:translate(var(--dx),var(--dy));opacity:1}61%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2inst{animation:s2i 4.5s infinite both}
+@keyframes s2i{0%,59%{opacity:0;transform:scale(.6)}64%{opacity:1;transform:scale(1.08)}67%,94%{opacity:1;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.k2rule,.k2logo,.k2l2{animation:none!important;opacity:0}.k2inst{animation:none!important;opacity:1}}
+/* deploy panel v3 */
+.k2rule{animation:k2r 8s infinite both;opacity:0}
+@keyframes k2r{0%,22%{transform:translate(0,0);opacity:0}24%{transform:translate(0,0);opacity:1}30%{transform:translate(var(--dx),var(--dy));opacity:1}32%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2l2{animation:k2l 8s infinite both;opacity:0}
+@keyframes k2l{0%,30%{opacity:0}32%,46%{opacity:1}50%,100%{opacity:0}}
+.k2req{animation:k2q 8s infinite both;opacity:0}
+@keyframes k2q{0%,31%{transform:translate(0,0);opacity:0}32%{transform:translate(0,0);opacity:1}36%{transform:translate(var(--dx),var(--dy));opacity:1}37%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2store{animation:k2st 8s infinite both;transform-box:fill-box;transform-origin:center}
+@keyframes k2st{0%,35%,41%,100%{transform:scale(1)}37.5%{transform:scale(1.1)}}
+.k2logo{animation:k2g 8s infinite both;opacity:0}
+@keyframes k2g{0%,37%{transform:translate(0,0);opacity:0}38%{transform:translate(0,0);opacity:1}45%{transform:translate(var(--dx),var(--dy));opacity:1}46.5%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.k2inst{animation:k2i 8s infinite both;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes k2i{0%,45%{opacity:0;transform:scale(.55)}48%{opacity:1;transform:scale(1.1)}50%,94%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.55)}}
+.sart .k2rule{animation:s2r 4.5s infinite both}
+@keyframes s2r{0%,3%{transform:translate(0,0);opacity:0}6%{transform:translate(0,0);opacity:1}22%{transform:translate(var(--dx),var(--dy));opacity:1}25%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2l2{animation:s2l 4.5s infinite both}
+@keyframes s2l{0%,24%{opacity:0}28%,58%{opacity:1}64%,100%{opacity:0}}
+.sart .k2req{animation:s2q 4.5s infinite both}
+@keyframes s2q{0%,26%{transform:translate(0,0);opacity:0}28%{transform:translate(0,0);opacity:1}36%{transform:translate(var(--dx),var(--dy));opacity:1}38%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2store{animation:s2st 4.5s infinite both}
+@keyframes s2st{0%,36%,44%,100%{transform:scale(1)}40%{transform:scale(1.1)}}
+.sart .k2logo{animation:s2g 4.5s infinite both}
+@keyframes s2g{0%,39%{transform:translate(0,0);opacity:0}41%{transform:translate(0,0);opacity:1}57%{transform:translate(var(--dx),var(--dy));opacity:1}60%,100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.sart .k2inst{animation:s2i 4.5s infinite both}
+@keyframes s2i{0%,57%{opacity:0;transform:scale(.55)}61%{opacity:1;transform:scale(1.1)}64%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.55)}}
+@media (prefers-reduced-motion:reduce){.k2rule,.k2logo,.k2req,.sart .k2rule,.sart .k2logo,.sart .k2req{animation:none!important;opacity:0}.k2l2,.sart .k2l2{animation:none!important;opacity:.6}.k2store,.sart .k2store{animation:none!important;transform:none}.k2inst,.sart .k2inst{animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="test">Items marked "Ask Fullstory" are still being confirmed. Check them with your Fullstory contact.</div>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#overview" aria-label="Fullstory Workforce deployment guide, overview"><svg class="fsm" width="30" height="30" viewBox="0 0 630 630" aria-hidden="true"><rect width="630" height="630" rx="140" fill="#135050"/><path d="M556.5 429.089V389.072H389.976L533.376 306.854L534.211 306.372L514.171 271.751L369.903 354.451L452.7 212.014L453.181 211.179L418.817 191.459L418.335 191.17L335.057 334.442V169.074H294.879V334.603L212.115 192.134L211.633 191.299L177.269 211.018L176.787 211.307L260.065 354.579L116.633 272.361L115.798 271.879L95.7569 306.501L239.992 389.201H73.5001V429.121H223.677C266.199 424.721 289.034 401.052 300.724 381.942C309.492 367.586 313.442 353.648 315.048 346.325C316.654 353.648 320.604 367.586 329.372 381.942C341.063 401.019 363.897 424.689 406.516 429.121H556.5V429.089Z" fill="#fff"/></svg><span class="bt"><b>Fullstory</b><small>Workforce deployment guide</small></span></a>
+    <div class="chip" id="chip"></div>
+    <button class="startover" id="startover" type="button">Clear: start over</button>
+  </div>
+  <div id="mstep"><span id="mstepl"></span><button id="mstepb" aria-expanded="false">All steps ▾</button></div>
+  <nav class="rail" id="rail" aria-label="Steps"></nav>
+  <div id="prog"><i></i></div>
+</header>
+<main id="view"><h1>Workforce deployment guide</h1><p class="lede">Loading the procedure.</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const D={"steps": {"0": {"title": "Overview", "segs": [{"k": "p", "t": "Workforce needs two things in every browser:", "paths": null, "browser": null}, {"k": "p", "t": "1. **The install rule.** One line that tells the browser to install and pin the Workforce extension. It is the same for every company. Chrome and Edge each have their own line. 2. **The four settings.** `orgId`, `timestamp`, `securityKey` and `workforceUrl`. They are unique to your company and come from your Setup Guide. They activate the extension.", "paths": null, "browser": null}, {"k": "p", "t": "You push both through your management tool, once for each browser type, then check the result.", "paths": null, "browser": null}, {"k": "table", "head": ["Step", "What you do"], "rows": [["0", "Read this overview and the precautions."], ["1", "Pick your path."], ["2", "Get your prerequisites: confirm conditions, get the four values, get what your path needs."], ["3", "Push the install rule."], ["4", "Push the four settings."], ["5", "Check the result on a test computer."], ["6", "Roll out to everyone."]], "paths": null, "browser": null}, {"k": "p", "t": "**Precautions**", "paths": null, "browser": null}, {"k": "li", "t": "**CAUTION:** Copy every value from the Setup Guide. Never type a value by hand.", "paths": null, "browser": null}, {"k": "li", "t": "**CAUTION:** All four settings come from one Setup Guide download. Each download has a new `timestamp` and `securityKey`. Never mix values from two downloads.", "paths": null, "browser": null}, {"k": "li", "t": "**CAUTION:** Setting names are case-sensitive. `orgId` is correct. `orgID` fails.", "paths": null, "browser": null}, {"k": "li", "t": "**CAUTION:** The Setup Guide contains a security key. Store it like a password. Delete every copy in step 6.5.", "paths": null, "browser": null}, {"k": "li", "t": "**NOTE:** Edge applies to Windows only. On Mac, and through Google Admin, deploy to Chrome only.", "paths": null, "browser": null}, {"k": "li", "t": "**NOTE:** Chrome and Edge do not share settings. On Windows, do every step once for Chrome and once for Edge, if both are in scope.", "paths": null, "browser": null}, {"k": "li", "t": "**NOTE:** Never deploy the same browser on the same computers through two paths.", "paths": null, "browser": null}]}, "1": {"title": "Pick your path", "segs": [{"k": "table", "head": ["Your computers", "Your path"], "rows": [["Windows (Chrome, Edge, or both)", "**Path 1.** Then pick your tool below."], ["Mac (Chrome only)", "**Path 2**"], ["Any computer, Chrome only, managed in Google Admin", "**Path 3**"]], "paths": null, "browser": null}, {"k": "p", "t": "Path 1 splits by tool:", "paths": null, "browser": null}, {"k": "table", "head": ["Your Windows tool", "Your path"], "rows": [["Group Policy (Active Directory)", "**Path 1A**"], ["Microsoft Intune", "**Path 1B**"], ["Another tool that runs PowerShell scripts (SCCM/ConfigMgr, NinjaOne, Kaseya, PDQ), or by hand on each computer", "**Path 1C**"]], "paths": null, "browser": null}, {"k": "p", "t": "Write down:", "paths": null, "browser": null}, {"k": "li", "t": "Your path: 1A, 1B, 1C, 2 or 3.", "paths": null, "browser": null}, {"k": "li", "t": "The browser types in scope. Path 1: Chrome, Edge, or both. Paths 2 and 3: Chrome.", "paths": null, "browser": null}, {"k": "p", "t": "If you use Path 3 for Chrome and Edge is also in scope, deploy Edge with Path 1. In Steps 3 to 5, do only the parts for your path. Do not read the other paths.", "paths": null, "browser": null}]}, "2": {"title": "Get your prerequisites", "segs": [{"k": "p", "t": "Do every row marked for your path. Skip the others.", "paths": null, "browser": null}, {"k": "h", "t": "2A. Confirm the conditions", "paths": null, "browser": null}, {"k": "p", "t": "Do not continue until each condition is true.", "paths": null, "browser": null}, {"k": "rows", "rows": [{"id": "2.1", "a": "You can sign in to Workforce as an admin.", "e": "Go to **app.fullstory.com** and sign in. Click your company's name at the top left. **Settings** appears in the menu. If you have no invitation email from Fullstory, or Settings is missing, ask the person who assigned you this work to have your company's Workforce admin add you as an admin. If your company has no Workforce account yet, stop and contact Fullstory at [CONFIRM: Fullstory support contact].", "paths": null, "browser": null, "cond": 1}, {"id": "2.2", "a": "You have the admin rights your path needs.", "e": "**Path 1A:** in Group Policy Management, right-click **Group Policy Objects**: **New** is available. You can link GPOs, and write to the `PolicyDefinitions` folder in SYSVOL. If SYSVOL has no `PolicyDefinitions` folder, you can write to `C:\\Windows\\PolicyDefinitions` on the computer where you run Group Policy Management. If you lack the write access, ask a domain administrator to copy the files in 3-1A.1 and 3-1A.6 for you. **Path 1B:** in Intune, **Devices > Configuration > Create** is available, and you can create platform scripts and assign them to groups. **Path 1C:** your tool can run a PowerShell script on the test computers, or you are a local administrator on each one. **Path 2:** your MDM lets you upload and scope a custom configuration profile. **Path 3:** Google Admin opens **Devices > Chrome > Apps & extensions**, and you can save changes there.", "paths": null, "browser": null, "cond": 1}, {"id": "2.3", "a": "Each browser type in scope is installed on the test computers.", "e": "Open each one on a test computer.", "paths": null, "browser": null, "cond": 1}, {"id": "2.4", "a": "You have a test group that contains only test computers.", "e": "**Path 1A:** an OU that holds only your one or two test computers. If none exists: in Active Directory Users and Computers, right-click the OU that holds the test computers now (if they are in the default **Computers** container, right-click the domain itself), click **New > Organizational Unit**, name it `Workforce Test`, then move the test computers into it. Write down each test computer's original OU. They keep the GPOs they had. **Path 1B:** an Entra device group that holds only the test computers. If none exists: in the Intune admin center, go to **Groups > New group**. Group type: **Security**. Name: `Workforce Test`. Membership type: **Assigned**. Add the test computers as members. Click **Create**. **Path 1C:** a group or list in your tool that holds only the test computers. By hand: write down the names of your one or two test computers. **Path 2:** a static group in your MDM named `Workforce Test` that holds only the test Macs. [CONFIRM: steps to create a static group in Jamf, Kandji, Mosyle and Intune for Mac] **Path 3:** an organizational unit that holds only your test users or test browsers. If none exists: in Google Admin, go to **Directory > Organizational units**, create `Workforce Test` under your top-level OU, then move one test user (**Directory > Users**, select the user, **Change organizational unit**) or one enrolled browser into it. Write down each test user's original OU.", "paths": null, "browser": null, "cond": 1}, {"id": "2.5", "a": "You can sign in to each test computer.", "e": "**Path 1:** you can open Command Prompt and PowerShell as administrator. **Path 2:** you can run `sudo` in Terminal. **Path 3:** you can sign in to Chrome with a test user account in the test OU, or the test browser is enrolled in the test OU.", "paths": null, "browser": null, "cond": 1}, {"id": "2.6", "a": "The test computers can reach the Chrome Web Store.", "e": "On a test computer, in each browser type in scope, open `https://clients2.google.com` and then `https://clients2.googleusercontent.com`. Each page loads something, including an error page from Google. A browser message that the site can't be reached is a fail: ask your network team to allow both addresses.", "paths": null, "browser": null, "cond": 1}, {"id": "2.7", "a": "No existing extension management policy will collide.", "e": "On a test computer, open the policy page for each browser in scope: `chrome://policy` for Chrome, `edge://policy` for Edge. On each page, search for `ExtensionSettings`. If it is not listed, this condition is met. **Paths 1 and 2:** if it is listed with any Source, stop. Do Appendix S for that computer's group, then pick test computers from a group where `ExtensionSettings` is not listed and confirm 2.7 again. If every group has it, stop the procedure and wait for Fullstory's reply in S.3. **Path 3:** if it is listed with Source **Cloud**, this condition is met. With any other Source, stop. Do Appendix S.", "paths": null, "browser": null, "cond": 1}], "paths": null, "browser": null}, {"k": "h", "t": "2B. Get the four values (all paths)", "paths": null, "browser": null}, {"k": "p", "t": "Download the Setup Guide once. Every value you use comes from that one file.", "paths": null, "browser": null}, {"k": "rows", "rows": [{"id": "2.8", "a": "Go to **app.fullstory.com** and sign in.", "e": "Workforce opens. Your company's name is at the top left.", "paths": null, "browser": null}, {"id": "2.9", "a": "Click your company's name, then click **Settings**.", "e": "The Settings page opens. The left menu reads General, Extension, Policy, Feedback.", "paths": null, "browser": null}, {"id": "2.10", "a": "Click **Policy**.", "e": "The page title reads \"Policy based Chrome Extension Deployment.\" The same settings serve Chrome and Edge.", "paths": null, "browser": null}, {"id": "2.11", "a": "Click the Setup Guide for your path, once only. **Paths 1 and 3:** click **Windows Setup Guide**. **Path 2:** click **macOS Setup Guide**.", "e": "One file named like `extension-windows-secret-<your org ID>.md` (or `extension-macos-secret-...`) is in your Downloads folder. Write down the date.", "paths": null, "browser": null}, {"id": "2.12", "a": "Open the file in a text editor. Find the four values: `orgId`, `timestamp`, `securityKey`, `workforceUrl`. **Windows guide:** the table under **Method 2c: Registry Editor (Manual)**. **macOS guide:** the `v1` section of the XML under **Step 1: Copy the Template**.", "e": "You see all four names, each with a value. This is your **source table**. Every value you enter or compare comes from it.", "paths": null, "browser": null}], "paths": null, "browser": null}, {"k": "h", "t": "2C. Get what your path needs", "paths": null, "browser": null}, {"k": "rows", "rows": [{"id": "2.13", "who": "Path 1A, Chrome in scope", "a": "**Chrome templates.** Go to `https://chromeenterprise.google/download/`. Click **Download Chrome**. In the window, click the **Management** tab. Under **Policy templates**, choose **Chrome ADM/ADMX templates**. Click **Accept and download** on the left. Extract `policy_templates.zip`.", "e": "The folder `windows\\admx` contains `chrome.admx` and `google.admx`. Its `en-US` folder contains `chrome.adml` and `google.adml`.", "paths": ["1A"], "browser": "chrome"}, {"id": "2.14", "who": "Path 1A, Edge in scope", "a": "**Edge templates.** Go to `https://www.microsoft.com/en-us/edge/business/download`. Under **Windows 64-bit**, click the blue link **Download Windows 64-bit Policy**. Do not click the black **Download** button: it installs the browser. Open `MicrosoftEdgePolicyTemplates.cab`, then the `MicrosoftEdgePolicyTemplates.zip` inside it.", "e": "The folder `windows\\admx` contains `msedge.admx`. Its `en-US` folder contains `msedge.adml`.", "paths": ["1A"], "browser": "edge"}, {"id": "2.15", "who": "Paths 1B and 1C, Chrome in scope", "a": "**Chrome script.** Open your Setup Guide. Copy the full script under **Method 2a: PowerShell Script (Recommended)** into a new file named `workforce-chrome.ps1`. Save it.", "e": "The file contains the four values from your source table. Do not edit any value.", "paths": ["1B", "1C"], "browser": "chrome"}, {"id": "2.16", "who": "Paths 1B and 1C, Edge in scope", "a": "**Edge script.** If you did not do 2.15, do it first. Make a copy of `workforce-chrome.ps1` named `workforce-edge.ps1`. Open it. Use Find and Replace to replace every `Google\\Chrome` with `Microsoft\\Edge`. Then replace `\"toolbar_pin\":\"force_pinned\"` with `\"toolbar_state\":\"force_shown\"`. Save.", "e": "The file contains `Microsoft\\Edge` and `toolbar_state`, and does not contain `Google\\Chrome` or `toolbar_pin`. The four values are unchanged. If the file had no `Google\\Chrome` to replace, stop: [CONFIRM: Edge version of the Method 2a script].", "paths": ["1B", "1C"], "browser": "edge"}, {"id": "2.17", "who": "Path 2", "a": "**Mac profile.** Open your macOS Setup Guide. Copy the full XML under **Step 1: Copy the Template** into a new file named `workforce.mobileconfig`. Save it. In Terminal, run `xmllint --noout workforce.mobileconfig` from the folder that holds it.", "e": "`xmllint` prints nothing. The file contains `nogljdbkojcjpfmbefjddedljhnckonp` twice and the four values in its `v1` section. Do not edit any value.", "paths": ["2"], "browser": null}, {"id": "2.18", "who": "Path 1", "a": "**Check scripts.** Nothing to download. They are in Appendix W of this document.", "e": "You can find the Chrome and Edge check scripts in Appendix W.", "paths": ["1A", "1B", "1C"], "browser": null}], "paths": null, "browser": null}]}, "3": {"title": "Push the install rule", "segs": [{"k": "p", "t": "Do only your path's part. On Windows, do the Chrome table if Chrome is in scope and the Edge table if Edge is in scope.", "paths": null, "browser": null}, {"k": "p", "t": "The install rule is one line. Copy the line for the browser you are working on.", "paths": ["1A", "1B"], "browser": null}, {"k": "p", "t": "**Chrome install line:**", "paths": ["1A", "1B"], "browser": "chrome"}, {"k": "p", "t": "`{\"nogljdbkojcjpfmbefjddedljhnckonp\":{\"installation_mode\":\"force_installed\",\"toolbar_pin\":\"force_pinned\",\"update_url\":\"https://clients2.google.com/service/update2/crx\"}}`", "paths": ["1A", "1B"], "browser": "chrome"}, {"k": "p", "t": "**Edge install line.** Edge pins with `toolbar_state` instead of `toolbar_pin`. It installs Workforce from the Chrome Web Store, so the Chrome Web Store address is correct:", "paths": ["1A", "1B"], "browser": "edge"}, {"k": "p", "t": "`{\"nogljdbkojcjpfmbefjddedljhnckonp\":{\"installation_mode\":\"force_installed\",\"toolbar_state\":\"force_shown\",\"update_url\":\"https://clients2.google.com/service/update2/crx\"}}`", "paths": ["1A", "1B"], "browser": "edge"}, {"k": "h", "t": "Path 1A: Group Policy", "paths": ["1A"], "browser": null}, {"k": "rows", "rows": [{"id": "3-1A.1", "a": "Copy the Chrome templates from 2.13. If `chrome.admx`, `google.admx`, `en-US\\chrome.adml` and `en-US\\google.adml` already exist in the folders below, keep them and go to 3-1A.2. Otherwise, copy `chrome.admx` and `google.admx` to `\\\\<your domain>\\SYSVOL\\<your domain>\\Policies\\PolicyDefinitions\\`. Copy `chrome.adml` and `google.adml` to the `en-US` folder inside it. If your domain has no `PolicyDefinitions` folder there, copy them instead to `C:\\Windows\\PolicyDefinitions\\` and `C:\\Windows\\PolicyDefinitions\\en-US\\` on the computer where you run Group Policy Management.", "e": "All four files are in place.", "paths": ["1A"], "browser": "chrome"}, {"id": "3-1A.2", "a": "Open **Group Policy Management** (`gpmc.msc`). Go to your domain, right-click **Group Policy Objects**, click **New**. Name it `Workforce Install`. Click **OK**. Repeat to create a second GPO named `Workforce Settings`.", "e": "`Workforce Install` and `Workforce Settings` appear under Group Policy Objects.", "paths": ["1A"], "browser": "chrome"}, {"id": "3-1A.3", "a": "Right-click your test OU (2.4). Click **Link an Existing GPO**. Select `Workforce Install`. Click **OK**. Repeat for `Workforce Settings`.", "e": "Each GPO appears under the test OU with Link Enabled: Yes.", "paths": ["1A"], "browser": "chrome"}, {"id": "3-1A.4", "a": "Right-click `Workforce Install`, click **Edit**. Go to **Computer Configuration > Policies > Administrative Templates > Google > Google Chrome > Extensions**.", "e": "The Extensions folder lists **Configure extension management settings**.", "paths": ["1A"], "browser": "chrome"}, {"id": "3-1A.5", "a": "Double-click **Configure extension management settings**. Select **Enabled**. In the text box, paste the **Chrome install line** from the top of Step 3. Click **OK**. Close the editor.", "e": "The setting shows State: Enabled.", "paths": ["1A"], "browser": "chrome"}], "paths": ["1A"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "3-1A.6", "a": "Copy the Edge templates from 2.14. If `msedge.admx` and `en-US\\msedge.adml` already exist in those folders, keep them and go to 3-1A.7. Otherwise, copy `msedge.admx` and `msedge.adml` to the same `PolicyDefinitions` and `en-US` folders named in 3-1A.1.", "e": "Both files are in place.", "paths": ["1A"], "browser": "edge"}, {"id": "3-1A.7", "a": "If `Workforce Install` and `Workforce Settings` already exist and are linked to your test OU, go to 3-1A.8. Otherwise, create and link them exactly as in 3-1A.2 and 3-1A.3.", "e": "Both GPOs are linked to your test OU.", "paths": ["1A"], "browser": "edge"}, {"id": "3-1A.8", "a": "Right-click `Workforce Install`, click **Edit**. Go to **Computer Configuration > Policies > Administrative Templates > Microsoft Edge > Extensions**.", "e": "The Extensions folder lists **Configure extension management settings**.", "paths": ["1A"], "browser": "edge"}, {"id": "3-1A.9", "a": "Double-click **Configure extension management settings**. Select **Enabled**. In the text box, paste the **Edge install line** from the top of Step 3. Click **OK**. Close the editor.", "e": "The setting shows State: Enabled.", "paths": ["1A"], "browser": "edge"}], "paths": ["1A"], "browser": "edge"}, {"k": "h", "t": "Path 1B: Microsoft Intune", "paths": ["1B"], "browser": null}, {"k": "rows", "rows": [{"id": "3-1B.1", "a": "In the Intune admin center (`https://intune.microsoft.com`), go to **Devices > Configuration > Create > New policy**. Platform: **Windows 10 and later**. Profile type: **Settings catalog**. Click **Create**. Name it `Workforce Extension - Chrome`.", "e": "The Configuration settings page opens.", "paths": ["1B"], "browser": "chrome"}, {"id": "3-1B.2", "a": "Click **Add settings**. Search for `Configure extension management settings`. Select it under **Google Chrome > Extensions**. Close the picker.", "e": "The setting appears in the profile.", "paths": ["1B"], "browser": "chrome"}, {"id": "3-1B.3", "a": "Set it to **Enabled**. In the text box, paste the **Chrome install line** from the top of Step 3.", "e": "The setting shows Enabled with the line in the box.", "paths": ["1B"], "browser": "chrome"}, {"id": "3-1B.4", "a": "Click **Next** until **Assignments**. Assign to your test device group (2.4). Click **Next**, then **Create**.", "e": "The profile appears in the list.", "paths": ["1B"], "browser": "chrome"}], "paths": ["1B"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "3-1B.5", "a": "Go to **Devices > Configuration > Create > New policy**. Platform: **Windows 10 and later**. Profile type: **Settings catalog**. Click **Create**. Name it `Workforce Extension - Edge`.", "e": "The Configuration settings page opens.", "paths": ["1B"], "browser": "edge"}, {"id": "3-1B.6", "a": "Click **Add settings**. Search for `Configure extension management settings`. Select it under **Microsoft Edge > Extensions**. Close the picker.", "e": "The setting appears in the profile.", "paths": ["1B"], "browser": "edge"}, {"id": "3-1B.7", "a": "Set it to **Enabled**. In the text box, paste the **Edge install line** from the top of Step 3.", "e": "The setting shows Enabled with the line in the box.", "paths": ["1B"], "browser": "edge"}, {"id": "3-1B.8", "a": "Click **Next** until **Assignments**. Assign to your test device group. Click **Next**, then **Create**.", "e": "The profile appears in the list.", "paths": ["1B"], "browser": "edge"}], "paths": ["1B"], "browser": "edge"}, {"k": "h", "t": "Path 1C: Another tool, or by hand", "paths": ["1C"], "browser": null}, {"k": "p", "t": "Nothing to do in Step 3. Your script installs the extension and writes the four settings in one run, in Step 4.", "paths": ["1C"], "browser": null}, {"k": "h", "t": "Path 2: Mac", "paths": ["2"], "browser": null}, {"k": "rows", "rows": [{"id": "3-2.1", "a": "Upload `workforce.mobileconfig` (2.17) to your MDM as a custom profile. The file is already set to computer level. If your MDM lets you name it, name it `Workforce - Chrome`; otherwise it keeps the file's name, \"Fullstory Workforce Chrome Configuration.\" Scope it to your test group (2.4), set it to install automatically, and save. **Kandji:** Library > Custom Profiles > Add, then upload. **Jamf Pro:** Computers > Configuration Profiles > **Upload** (not New), choose the file, then set Scope. **Intune for Mac:** Devices > macOS > Configuration profiles > Create profile > Templates > Custom, then upload. **Mosyle:** [CONFIRM: Mosyle menu path for a custom profile]", "e": "The profile is saved and scoped. This one file carries the install rule and the four settings.", "paths": ["2"], "browser": null}], "paths": ["2"], "browser": null}, {"k": "h", "t": "Path 3: Google Admin", "paths": ["3"], "browser": null}, {"k": "rows", "rows": [{"id": "3-3.1", "a": "On a test computer, open Chrome (signed in with the test user account if you use Users & browsers). Go to `chrome://management`.", "e": "The page says the browser or profile is managed by your company's domain. If it does not, Google Admin cannot reach this browser. This procedure does not cover enrolling Chrome in Google Admin. Enroll it first, or choose Path 1 or 2.", "paths": ["3"], "browser": null}, {"id": "3-3.2", "a": "Sign in to `admin.google.com` as an administrator. Go to **Devices > Chrome > Apps & extensions**.", "e": "The Apps & extensions page opens.", "paths": ["3"], "browser": null}, {"id": "3-3.3", "a": "Click **Users & browsers** if employees sign in to Chrome with company accounts. Click **Managed browsers** if browsers are enrolled in Chrome Enterprise Core.", "e": "The matching tab opens.", "paths": ["3"], "browser": null}, {"id": "3-3.4", "a": "On the left, select your test OU (2.4).", "e": "The OU name is highlighted.", "paths": ["3"], "browser": null}, {"id": "3-3.5", "a": "Click the **+** button, then **Add Chrome app or extension by ID**. Enter `nogljdbkojcjpfmbefjddedljhnckonp`. Choose **From the Chrome Web Store**. Click **Save**.", "e": "Workforce appears in the list. If Workforce was already in the list, select it and go to 3-3.6.", "paths": ["3"], "browser": null}, {"id": "3-3.6", "a": "Select Workforce. Set **Installation policy** to **Force install + pin to browser toolbar**. Leave the Workforce panel open.", "e": "The policy shows Force install + pin.", "paths": ["3"], "browser": null}], "paths": ["3"], "browser": null}]}, "4": {"title": "Push the four settings", "segs": [{"k": "p", "t": "Do only your path's part. On Windows, do the Chrome table if Chrome is in scope and the Edge table if Edge is in scope.", "paths": null, "browser": null}, {"k": "h", "t": "Path 1A: Group Policy", "paths": ["1A"], "browser": null}, {"k": "p", "t": "Use these four rows and these fields for every registry item in this part:", "paths": ["1A"], "browser": null}, {"k": "table", "head": ["Row", "Value name (copy exactly)", "Value data"], "rows": [["1", "`orgId`", "Copy from your source table"], ["2", "`timestamp`", "Copy from your source table"], ["3", "`securityKey`", "Copy from your source table"], ["4", "`workforceUrl`", "Copy from your source table"]], "paths": ["1A"], "browser": null}, {"k": "li", "t": "**Action:** Replace", "paths": ["1A"], "browser": null}, {"k": "li", "t": "**Hive:** HKEY_LOCAL_MACHINE", "paths": ["1A"], "browser": null}, {"k": "li", "t": "**Value type:** REG_SZ", "paths": ["1A"], "browser": null}, {"k": "li", "t": "**Key Path, Chrome items:** copy this exactly: `SOFTWARE\\Policies\\Google\\Chrome\\3rdparty\\extensions\\nogljdbkojcjpfmbefjddedljhnckonp\\policy\\v1`", "paths": ["1A"], "browser": "chrome"}, {"k": "li", "t": "**Key Path, Edge items:** copy this exactly: `SOFTWARE\\Policies\\Microsoft\\Edge\\3rdparty\\extensions\\nogljdbkojcjpfmbefjddedljhnckonp\\policy\\v1`", "paths": ["1A"], "browser": "edge"}, {"k": "rows", "rows": [{"id": "4-1A.1", "a": "Right-click `Workforce Settings`, click **Edit**. Go to **Computer Configuration > Preferences > Windows Settings > Registry**.", "e": "The Registry pane is open.", "paths": ["1A"], "browser": "chrome"}, {"id": "4-1A.2", "a": "Right-click **Registry**, click **New > Registry Item**. Set Action, Hive, Value type and the Chrome Key Path. Set Value name and Value data from row 1. Click **OK**.", "e": "The item appears in the pane.", "paths": ["1A"], "browser": "chrome"}, {"id": "4-1A.3", "a": "Repeat 4-1A.2 for rows 2, 3 and 4.", "e": "Exactly four items with the Chrome Key Path appear: `orgId`, `timestamp`, `securityKey`, `workforceUrl`. Each name matches the table letter for letter, including capitals. If one is missing, create it now. If one is spelled differently, double-click it and copy the Value name again from the table.", "paths": ["1A"], "browser": "chrome"}], "paths": ["1A"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "4-1A.4", "a": "If the Registry pane of `Workforce Settings` is not open, open it as in 4-1A.1.", "e": "The Registry pane is open.", "paths": ["1A"], "browser": "edge"}, {"id": "4-1A.5", "a": "Right-click **Registry**, click **New > Registry Item**. Set Action, Hive, Value type and the Edge Key Path. Set Value name and Value data from row 1. Click **OK**.", "e": "The item appears in the pane.", "paths": ["1A"], "browser": "edge"}, {"id": "4-1A.6", "a": "Repeat 4-1A.5 for rows 2, 3 and 4.", "e": "Exactly four items with the Edge Key Path appear: `orgId`, `timestamp`, `securityKey`, `workforceUrl`, matching the table letter for letter. If one is missing, create it now. If one is spelled differently, double-click it and copy the Value name again from the table. When all four are correct, close the editor.", "paths": ["1A"], "browser": "edge"}], "paths": ["1A"], "browser": "edge"}, {"k": "h", "t": "Path 1B: Microsoft Intune", "paths": ["1B"], "browser": null}, {"k": "rows", "rows": [{"id": "4-1B.1", "a": "In Intune, go to **Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later**. Name it `Workforce Settings - Chrome`. Upload `workforce-chrome.ps1` (2.15).", "e": "The script is uploaded.", "paths": ["1B"], "browser": "chrome"}, {"id": "4-1B.2", "a": "Set: **Run this script using the logged on credentials: No**. **Enforce script signature check: No**. **Run script in 64 bit PowerShell Host: Yes**. Assign to your test device group. Click **Add**.", "e": "The script appears in the list.", "paths": ["1B"], "browser": "chrome"}], "paths": ["1B"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "4-1B.3", "a": "Go to **Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later**. Name it `Workforce Settings - Edge`. Upload `workforce-edge.ps1` (2.16).", "e": "The script is uploaded.", "paths": ["1B"], "browser": "edge"}, {"id": "4-1B.4", "a": "Set the same three options as 4-1B.2. Assign to your test device group. Click **Add**.", "e": "The script appears in the list.", "paths": ["1B"], "browser": "edge"}], "paths": ["1B"], "browser": "edge"}, {"k": "h", "t": "Path 1C: Another tool, or by hand", "paths": ["1C"], "browser": null}, {"k": "rows", "rows": [{"id": "4-1C.1", "a": "Run `workforce-chrome.ps1` (2.15) once on each test computer, as administrator or SYSTEM, in 64-bit PowerShell. **With a tool:** create a script job for `workforce-chrome.ps1`, target your test group (2.4), and run it. [CONFIRM: script job menu path in SCCM/ConfigMgr, NinjaOne, Kaseya and PDQ] **By hand:** on the test computer, open PowerShell as administrator, go to the folder that holds the file, and run `powershell -ExecutionPolicy Bypass -File .\\workforce-chrome.ps1`.", "e": "The tool reports the job succeeded, or PowerShell prints \"Fullstory Workforce extension configuration applied successfully.\"", "paths": ["1C"], "browser": "chrome"}], "paths": ["1C"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "4-1C.2", "a": "Run `workforce-edge.ps1` (2.16) once on each test computer, as administrator or SYSTEM, in 64-bit PowerShell. **With a tool:** create a script job for `workforce-edge.ps1`, target your test group (2.4), and run it. **By hand:** on the test computer, open PowerShell as administrator, go to the folder that holds the file, and run `powershell -ExecutionPolicy Bypass -File .\\workforce-edge.ps1`.", "e": "The tool reports the job succeeded, or PowerShell prints \"Fullstory Workforce extension configuration applied successfully.\"", "paths": ["1C"], "browser": "edge"}], "paths": ["1C"], "browser": "edge"}, {"k": "h", "t": "Path 2: Mac", "paths": ["2"], "browser": null}, {"k": "p", "t": "Nothing to do in Step 4. The profile you uploaded in 3-2.1 carries the four settings.", "paths": ["2"], "browser": null}, {"k": "h", "t": "Path 3: Google Admin", "paths": ["3"], "browser": null}, {"k": "rows", "rows": [{"id": "4-3.1", "a": "In the Workforce panel from 3-3.6, find **Policy for extensions**. Paste the block below. Replace each `PASTE` placeholder by copying the value from your source table. Click **Save**. [CONFIRM: Fullstory has verified this format in Google Admin]", "e": "Google Admin saves without an error.", "paths": ["3"], "browser": null}], "paths": ["3"], "browser": null}, {"k": "code", "lang": "json", "t": "{\n  \"v1\": {\n    \"Value\": {\n      \"orgId\": \"PASTE orgId\",\n      \"workforceUrl\": \"PASTE workforceUrl\",\n      \"timestamp\": \"PASTE timestamp\",\n      \"securityKey\": \"PASTE securityKey\"\n    }\n  }\n}", "paths": ["3"], "browser": null}]}, "5": {"title": "Check", "segs": [{"k": "p", "t": "Do only your path's part, on a test computer.", "paths": null, "browser": null}, {"k": "h", "t": "Path 1: Windows (1A, 1B and 1C)", "paths": ["1A", "1B", "1C"], "browser": null}, {"k": "rows", "rows": [{"id": "5-1.1", "a": "Bring the new policy to the test computer. **Path 1A:** open Command Prompt as administrator, run `gpupdate /force`. **Path 1B:** open **Settings > Accounts > Access work or school**, select the work account, click **Info**, then **Sync**. [CONFIRM: time for an Intune platform script to run after sync] **Path 1C:** nothing to do; the script ran in 4-1C.1.", "e": "1A: \"Computer Policy update has completed successfully.\" 1B: the sync completes.", "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"id": "5-1.2", "a": "Open PowerShell as administrator. Paste the **Chrome check script** from Appendix W. Press Enter.", "e": "The last line reads `RESULT: PASS`. If it reads `RESULT: FAIL`, find each FAIL line in Troubleshooting, do the fix, then return to 5-1.1.", "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"id": "5-1.3", "a": "Compare the printed `orgId`, `timestamp` and `workforceUrl` with your source table, character by character. Compare the `securityKey` length, first 4 and last 4 characters.", "e": "Every value matches. If one does not, correct it and return to 5-1.1. **Path 1A:** in the Registry pane of `Workforce Settings`, double-click that item, copy the Value data again from your source table, click **OK**. **Path 1B:** in `workforce-chrome.ps1`, find the line that contains that setting's name and replace only the text between its quotation marks with the value copied from your source table. In Intune, open `Workforce Settings - Chrome`, click **Properties > Script settings > Edit**, upload the corrected file, click **Review + save**. Intune runs a script again only when the file changes: to re-run an unchanged file, add one blank line at its end first. **Path 1C:** correct `workforce-chrome.ps1` the same way, then run it again (4-1C.1).", "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"id": "5-1.4", "a": "Close every Chrome window. Open Task Manager (Ctrl+Shift+Esc). On the Processes tab, if **Google Chrome** is listed, select it and click **End task**.", "e": "No Google Chrome process is listed.", "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"id": "5-1.5", "a": "Open Chrome. Go to `chrome://policy`. Click **Reload policies**.", "e": "**ExtensionSettings** is listed with Status OK. Further down, a section for extension `nogljdbkojcjpfmbefjddedljhnckonp` lists a policy named `v1` whose value contains `orgId`, `timestamp`, `securityKey` and `workforceUrl`. If it is not listed, wait 1 minute and click **Reload policies** again. After 3 tries, go to Troubleshooting.", "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"id": "5-1.6", "a": "Click the Workforce icon in the Chrome toolbar.", "e": "The popup shows \"Fullstory Workforce,\" your apps list (if configured in Workforce), and either the employee's identity or `<anonymous>`. It does not say \"Not Activated.\" If there is no icon or it says \"Not Activated,\" go to Troubleshooting.", "paths": ["1A", "1B", "1C"], "browser": "chrome"}], "paths": ["1A", "1B", "1C"], "browser": "chrome"}, {"k": "rows", "rows": [{"id": "5-1.7", "a": "Bring the new policy to the test computer, as in 5-1.1. **Path 1C:** the script ran in 4-1C.2.", "e": "As in 5-1.1.", "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"id": "5-1.8", "a": "Open PowerShell as administrator. Paste the **Edge check script** from Appendix W. Press Enter.", "e": "The last line reads `RESULT: PASS`. If it reads `RESULT: FAIL`, find each FAIL line in Troubleshooting, do the fix, then return to 5-1.7.", "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"id": "5-1.9", "a": "Compare the printed values with your source table, as in 5-1.3.", "e": "Every value matches. If one does not, correct it as in 5-1.3, using the Edge item (1A), `Workforce Settings - Edge` and `workforce-edge.ps1` (1B), or `workforce-edge.ps1` and 4-1C.2 (1C). Return to 5-1.7.", "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"id": "5-1.10", "a": "Close every Edge window. In Task Manager, end any **Microsoft Edge** process.", "e": "No Microsoft Edge process is listed.", "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"id": "5-1.11", "a": "Open Edge. Go to `edge://policy`. Click **Reload policies**.", "e": "**ExtensionSettings** is listed with Status OK. A section for extension `nogljdbkojcjpfmbefjddedljhnckonp` lists a policy named `v1` containing all four settings. If it is not listed, wait 1 minute and click **Reload policies** again. After 3 tries, go to Troubleshooting.", "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"id": "5-1.12", "a": "Click the Workforce icon in the Edge toolbar.", "e": "The popup shows \"Fullstory Workforce\" and does not say \"Not Activated.\" If there is no icon or it says \"Not Activated,\" go to Troubleshooting.", "paths": ["1A", "1B", "1C"], "browser": "edge"}], "paths": ["1A", "1B", "1C"], "browser": "edge"}, {"k": "h", "t": "Path 2: Mac", "paths": ["2"], "browser": null}, {"k": "rows", "rows": [{"id": "5-2.1", "a": "On a test Mac, open **System Settings > General > Device Management**.", "e": "`Workforce - Chrome` is listed (some MDMs show the file's own name, \"Fullstory Workforce Chrome Configuration\"). If it is not listed after 15 minutes, force a check-in from your MDM. [CONFIRM: check-in action for Jamf, Kandji, Mosyle and Intune for Mac]", "paths": ["2"], "browser": null}, {"id": "5-2.2", "a": "Open Terminal. Run `sudo defaults read \"/Library/Managed Preferences/com.google.Chrome\" ExtensionSettings`. Then run `sudo defaults read \"/Library/Managed Preferences/com.google.Chrome.extensions.nogljdbkojcjpfmbefjddedljhnckonp\"`.", "e": "The first output contains `nogljdbkojcjpfmbefjddedljhnckonp` and `force_installed`. The second shows `v1` containing `orgId`, `timestamp`, `securityKey` and `workforceUrl`, each with a value. If 5-2.1 does not list the profile, fix 3-2.1. If it lists the profile but either file does not exist or a value is missing, the uploaded file is not the Setup Guide's: replace the profile as in 5-2.3.", "paths": ["2"], "browser": null}, {"id": "5-2.3", "a": "Compare `orgId`, `timestamp` and `workforceUrl` in the output with your source table, character by character. Compare the first 8 and last 8 characters of `securityKey`.", "e": "Every value matches. If one does not, replace the profile: redo 2.17 from the same Setup Guide file, delete the Workforce profile in your MDM, upload the new file as in 3-2.1, then repeat 5-2.1.", "paths": ["2"], "browser": null}, {"id": "5-2.4", "a": "In Chrome, press Command+Q.", "e": "Chrome is closed. Its icon in the Dock has no dot under it.", "paths": ["2"], "browser": null}, {"id": "5-2.5", "a": "Open Chrome. Go to `chrome://policy`. Click **Reload policies**.", "e": "**ExtensionSettings** is listed with Status OK and no schema validation errors. A section for extension `nogljdbkojcjpfmbefjddedljhnckonp` lists a policy named `v1` containing all four settings. If it is not listed, wait 1 minute and click **Reload policies** again. After 3 tries, go to Troubleshooting.", "paths": ["2"], "browser": null}, {"id": "5-2.6", "a": "Click the Workforce icon in the Chrome toolbar.", "e": "The popup shows \"Fullstory Workforce\" and does not say \"Not Activated.\" If there is no icon or it says \"Not Activated,\" go to Troubleshooting.", "paths": ["2"], "browser": null}], "paths": ["2"], "browser": null}, {"k": "h", "t": "Path 3: Google Admin", "paths": ["3"], "browser": null}, {"k": "rows", "rows": [{"id": "5-3.1", "a": "On the test computer, close Chrome completely (Windows: end every Google Chrome process in Task Manager. Mac: Command+Q). Open Chrome. Go to `chrome://policy`. Click **Reload policies**. If the result is not there, repeat this step every 10 minutes. After 24 hours without the result, go to Troubleshooting.", "e": "**ExtensionSettings** is listed with Status OK. A section for extension `nogljdbkojcjpfmbefjddedljhnckonp` lists a policy named `v1` containing all four settings.", "paths": ["3"], "browser": null}, {"id": "5-3.2", "a": "In that section, compare `orgId`, `timestamp` and `workforceUrl` with your source table, character by character. Compare the first 8 and last 8 characters of `securityKey`.", "e": "Every value matches. If one does not: correct it in 4-3.1, then repeat 5-3.1.", "paths": ["3"], "browser": null}, {"id": "5-3.3", "a": "Click the Workforce icon in the Chrome toolbar.", "e": "The popup shows \"Fullstory Workforce\" and does not say \"Not Activated.\" If there is no icon or it says \"Not Activated,\" go to Troubleshooting.", "paths": ["3"], "browser": null}], "paths": ["3"], "browser": null}, {"k": "p", "t": "Step 5 is complete when the popup check passes for every browser type in scope. Go to Step 6.", "paths": ["3"], "browser": null}]}, "6": {"title": "Roll out", "segs": [{"k": "rows", "rows": [{"id": "6.1", "a": "Write down your target groups: every OU or group that holds computers (Path 3: users or browsers) that need Workforce. Confirm the list with the person who assigned you this work.", "e": "You have a confirmed list.", "paths": null, "browser": null}, {"id": "6.2", "a": "From each target group, pick one computer that is not in your test group. If every computer in a target group is a test computer, that group already passed 2.7: skip it here. On each computer you picked, do condition 2.7. Path 3: pick a computer where a user from that OU is signed in to Chrome.", "e": "No collision. If a target group fails 2.7, remove it from your list and do Appendix S for it. Continue with the rest.", "paths": null, "browser": null}, {"id": "6.3", "a": "Widen the assignment to every target group on your list. **Path 1A:** link `Workforce Install` and `Workforce Settings` to each target OU. **Path 1B:** add the target groups to every profile and script you created. **Path 1C:** run each script you used (`workforce-chrome.ps1`, `workforce-edge.ps1`) on every computer in the target groups, with your tool or by hand as in 4-1C.1. **Path 2:** add the target groups to the `Workforce - Chrome` profile. **Path 3:** select each target OU and repeat 3-3.4 to 4-3.1. **Path 1A:** after the target OUs are linked, move the test computers back to the original OUs you wrote down in 2.4. **Path 3:** after the rollout covers them, move your test users back to the original OUs you wrote down in 2.4.", "e": "Every target group on your list is assigned.", "paths": null, "browser": null}, {"id": "6.4", "a": "The next day, pick one computer from each target group, and at least three computers in total (or every computer if fewer than three). On each, click the Workforce icon in every browser type in scope. Path 3: instead of clicking yourself, ask a user in that OU to click the Workforce icon and send you a screenshot.", "e": "Every popup shows \"Fullstory Workforce\" and none says \"Not Activated.\" If one fails, go to Troubleshooting for that computer.", "paths": null, "browser": null}, {"id": "6.5", "a": "Delete every copy of the Setup Guide from your computer, email and shared folders, then empty them from Trash or Recycle Bin, and the emails from Deleted Items. Do the same for the files your path made. **Paths 1B and 1C:** `workforce-chrome.ps1` and `workforce-edge.ps1`, and any copy your tool keeps. **Path 2:** `workforce.mobileconfig`; then close Terminal.", "e": "The security key remains only in your deployment tool and on the managed computers.", "paths": null, "browser": null}], "paths": null, "browser": null}, {"k": "p", "t": "Deployment is complete when 6.5 is done.", "paths": null, "browser": null}]}}, "trouble": [["No Workforce icon after the browser restart", "The install rule has not reached the computer", "Do your path's fix, then close the browser completely and reopen it. Path 1A: run `gpupdate /force`. Path 1B: sync (5-1.1). Path 1C: run the script again (4-1C.1; Edge: 4-1C.2) and confirm it reports success. Path 2: confirm the profile in Device Management (5-2.1). Path 3: wait and repeat 5-3.1."], ["**ExtensionSettings** is missing from the policy page", "The computer is not in an assigned group", "Confirm the computer (Path 3: the signed-in user or enrolled browser) is in the test group (2.4) or, during rollout, in a target group from 6.1."], ["**ExtensionSettings** shows an error", "The install rule is damaged", "Paths 1A and 1B: paste the Chrome or Edge install line from Step 3 again, with no line breaks (1A: 3-1A.5 or 3-1A.9. 1B: 3-1B.3 or 3-1B.7). Path 1C: redo 2.15 (Edge: then 2.16) and run the script again (4-1C.1; Edge: 4-1C.2). Path 2: replace the profile as in 5-2.3. Path 3: the entry comes from a non-Cloud source; do Appendix S."], ["**ExtensionSettings** is OK, but there is no icon", "The computer cannot reach the Chrome Web Store", "Redo condition 2.6."], ["`v1` appears but lacks a setting, or the popup says \"Not Activated\"", "One or more settings are missing, misnamed, or in the wrong place", "Windows: run the check script for that browser (Appendix W). Mac: run the 5-2.2 commands; if a value is missing or wrong, replace the profile as in 5-2.3. Google Admin: check the extension section in `chrome://policy`. Fix what it shows."], ["Check script: `FAIL: 'timestamp' is missing or has the wrong capitalization.` (or another name)", "That item was not created, or its Key Path or Value name is wrong", "Path 1A: in the Registry pane, confirm the item exists with the exact Key Path and Value name from Step 4. Create or correct it. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script (1B: upload as in 5-1.3. 1C: run as in 4-1C.1 or 4-1C.2)."], ["Check script: `FAIL: 'orgId' is missing...` and `FAIL: unexpected value 'orgID'.`", "The Value name was entered as `orgID`", "Path 1A: in the Registry pane, double-click the `orgID` item. Change Value name to `orgId`. Confirm Action is Replace. Click **OK**. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script (1B: upload as in 5-1.3. 1C: run as in 4-1C.1 or 4-1C.2). All Windows paths, then: on that computer, in PowerShell as administrator, run `Remove-ItemProperty -Path '<the Key Path printed by the script>' -Name 'orgID'`."], ["Check script: `FAIL: shortened key 'nogljdbk'` (or another cut-off ID)", "A registry item has a cut-off Key Path", "Path 1A: find the item whose Key Path contains the shortened ID. Copy the full Key Path from Step 4 into it. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script. All Windows paths, then: on that computer, run the `Remove-Item` command the script prints."], ["Check script: `FAIL: ...\\policy\\v1 does not exist.`", "The values are not under `\\policy\\v1`", "Path 1A: set every item's Key Path to the exact Key Path from Step 4. It ends in `\\policy\\v1`. Path 1B: the script has not run, or the file is not the Setup Guide script. Sync again (5-1.1) and wait [CONFIRM: script run time]. If the file is wrong, redo 2.15 (Edge: then 2.16) and upload as in 5-1.3. Path 1C: confirm the script job succeeded (4-1C.1 or 4-1C.2); if the file is wrong, redo 2.15 (Edge: then 2.16) and run it again."], ["Check script: `FAIL: '<name>' is not REG_SZ.`", "The Value type is wrong", "Path 1A: set Value type to REG_SZ on that item. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script."], ["Check script: `FAIL: unexpected value '<name>'.` (any name other than `orgID`)", "An extra item was created", "Path 1A: delete that item from the Registry pane. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script. All Windows paths, then: on that computer, in PowerShell as administrator, run `Remove-ItemProperty -Path '<the Key Path printed by the script>' -Name '<name>'`."], ["Check script: `FAIL: '<name>' is empty or has extra spaces.`", "The value was not copied cleanly", "Path 1A: copy the value again from your source table into that item, with no leading or trailing spaces. Paths 1B and 1C: redo 2.15 (Edge: then 2.16) and redeploy the script."], ["All checks pass, but the popup says \"Not Activated\"", "The `timestamp` and `securityKey` come from different downloads", "Download one new Setup Guide (2.8 to 2.12). Replace all four values with values from it, on every path and browser. If it still says \"Not Activated,\" contact Fullstory at [CONFIRM: Fullstory support contact] with a screenshot of the policy page (security key blacked out)."], ["Path 3: no result in `chrome://policy` after 24 hours", "The browser or user is not in the test OU, or not managed", "Redo 3-3.1. Confirm the user or browser is in the OU you assigned (3-3.4, or a target OU during rollout). If both are correct, contact Fullstory at [CONFIRM: Fullstory support contact] with a screenshot of `chrome://policy`."], ["Check passes and **ExtensionSettings** is OK, but no `v1` appears in the policy page", "The browser has not read the new values", "Close the browser completely (Windows: end its process in Task Manager. Mac: Command+Q) and reopen it. Click **Reload policies**. If `v1` is still missing: Windows, run the check script for this browser type (Appendix W). Mac, repeat 5-2.2. If that check passes and `v1` is still missing, contact Fullstory at [CONFIRM: Fullstory support contact] with a screenshot of the policy page (security key blacked out)."], ["Works in Chrome, not in Edge", "Edge has its own install rule and settings", "Do the Edge tables of Steps 3, 4 and 5 for your path."]], "appS": [{"k": "p", "t": "This procedure does not cover computers where another policy already sets `ExtensionSettings`. Adding a second one would override it, or be overridden.", "paths": null, "browser": null}, {"k": "rows", "rows": [{"id": "S.1", "a": "Do not deploy Workforce to that group.", "e": "Nothing changes on those computers.", "paths": null, "browser": null}, {"id": "S.2", "a": "Take a screenshot of the `ExtensionSettings` row on the policy page, showing its Source.", "e": "You have the screenshot.", "paths": null, "browser": null}, {"id": "S.3", "a": "Send the screenshot to the person who assigned you this work and to Fullstory at [CONFIRM: Fullstory support contact], with this message: \"Another policy already manages browser extensions on [group name]. The Workforce install entry needs to be added to that policy by its owner. Entry attached.\" Attach the entry below that matches the policy's format.", "e": "The owner of that policy and Fullstory have the request. Fullstory sends you the steps for that group. Deploy to your other groups as normal.", "paths": null, "browser": null}], "paths": null, "browser": null}, {"k": "p", "t": "**Entry for a JSON policy (Group Policy, Intune).** If the existing value is `{}`, replace it with the Chrome or Edge install line at the top of Step 3. Otherwise, paste this directly after the first `{`, including the comma at the end:", "paths": null, "browser": null}, {"k": "p", "t": "`\"nogljdbkojcjpfmbefjddedljhnckonp\":{\"installation_mode\":\"force_installed\",\"toolbar_pin\":\"force_pinned\",\"update_url\":\"https://clients2.google.com/service/update2/crx\"},`", "paths": null, "browser": null}, {"k": "p", "t": "For an Edge policy, use this instead:", "paths": null, "browser": null}, {"k": "p", "t": "`\"nogljdbkojcjpfmbefjddedljhnckonp\":{\"installation_mode\":\"force_installed\",\"toolbar_state\":\"force_shown\",\"update_url\":\"https://clients2.google.com/service/update2/crx\"},`", "paths": null, "browser": null}, {"k": "p", "t": "**Entry for a Mac plist policy.** Add this inside the `ExtensionSettings` dictionary:", "paths": null, "browser": null}, {"k": "code", "lang": "xml", "t": "<key>nogljdbkojcjpfmbefjddedljhnckonp<\/key>\n<dict>\n  <key>installation_mode<\/key><string>force_installed<\/string>\n  <key>toolbar_pin<\/key><string>force_pinned<\/string>\n  <key>update_url<\/key><string>https://clients2.google.com/service/update2/crx<\/string>\n<\/dict>", "paths": null, "browser": null}], "appW": [{"k": "p", "t": "Run in PowerShell as administrator. Paste the whole block, including the first line `& {` and the last line `}`.", "paths": null, "browser": null}, {"k": "p", "t": "**Chrome check script:**", "paths": null, "browser": null}, {"k": "code", "lang": "powershell", "t": "& {\n$id='nogljdbkojcjpfmbefjddedljhnckonp'\n$root='HKLM:\\SOFTWARE\\Policies\\Google\\Chrome\\3rdparty\\extensions'\n$v1=\"$root\\$id\\policy\\v1\"\n$need='orgId','timestamp','securityKey','workforceUrl'\n$ok=$true\nforeach($c in (Get-ChildItem $root -ErrorAction SilentlyContinue)){ $n=$c.PSChildName; if($n -ne $id -and ($id.StartsWith($n) -or $n.StartsWith($id.Substring(0,8)))){ \"FAIL: shortened key '$n'. After fixing the Key Path, run: Remove-Item -Path '$root\\$n' -Recurse\"; $ok=$false } }\nif(-not (Test-Path $v1)){ \"FAIL: $v1 does not exist.\"; 'RESULT: FAIL'; return }\n$k=Get-Item $v1\nforeach($n in $need){\n  if($k.Property -cnotcontains $n){ \"FAIL: '$n' is missing or has the wrong capitalization.\"; $ok=$false; continue }\n  if($k.GetValueKind($n) -ne 'String'){ \"FAIL: '$n' is not REG_SZ.\"; $ok=$false }\n  $v=[string]$k.GetValue($n)\n  if($v -eq '' -or $v.Trim() -ne $v){ \"FAIL: '$n' is empty or has extra spaces.\"; $ok=$false }\n  if($n -eq 'securityKey'){ \"securityKey: length $($v.Length), first 4 '$($v.Substring(0,[Math]::Min(4,$v.Length)))', last 4 '$($v.Substring([Math]::Max(0,$v.Length-4)))'\" } else { \"${n}: $v\" }\n}\nforeach($n in $k.Property){ if($need -cnotcontains $n){ \"FAIL: unexpected value '$n'. Key Path: $v1\"; $ok=$false } }\nif($ok){'RESULT: PASS'}else{'RESULT: FAIL'}\n}", "paths": null, "browser": null}, {"k": "p", "t": "**Edge check script:**", "paths": null, "browser": null}, {"k": "code", "lang": "powershell", "t": "& {\n$id='nogljdbkojcjpfmbefjddedljhnckonp'\n$root='HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\3rdparty\\extensions'\n$v1=\"$root\\$id\\policy\\v1\"\n$need='orgId','timestamp','securityKey','workforceUrl'\n$ok=$true\nforeach($c in (Get-ChildItem $root -ErrorAction SilentlyContinue)){ $n=$c.PSChildName; if($n -ne $id -and ($id.StartsWith($n) -or $n.StartsWith($id.Substring(0,8)))){ \"FAIL: shortened key '$n'. After fixing the Key Path, run: Remove-Item -Path '$root\\$n' -Recurse\"; $ok=$false } }\nif(-not (Test-Path $v1)){ \"FAIL: $v1 does not exist.\"; 'RESULT: FAIL'; return }\n$k=Get-Item $v1\nforeach($n in $need){\n  if($k.Property -cnotcontains $n){ \"FAIL: '$n' is missing or has the wrong capitalization.\"; $ok=$false; continue }\n  if($k.GetValueKind($n) -ne 'String'){ \"FAIL: '$n' is not REG_SZ.\"; $ok=$false }\n  $v=[string]$k.GetValue($n)\n  if($v -eq '' -or $v.Trim() -ne $v){ \"FAIL: '$n' is empty or has extra spaces.\"; $ok=$false }\n  if($n -eq 'securityKey'){ \"securityKey: length $($v.Length), first 4 '$($v.Substring(0,[Math]::Min(4,$v.Length)))', last 4 '$($v.Substring([Math]::Max(0,$v.Length-4)))'\" } else { \"${n}: $v\" }\n}\nforeach($n in $k.Property){ if($need -cnotcontains $n){ \"FAIL: unexpected value '$n'. Key Path: $v1\"; $ok=$false } }\nif($ok){'RESULT: PASS'}else{'RESULT: FAIL'}\n}", "paths": null, "browser": null}], "placeholders": ["Fullstory support contact (2.1, Troubleshooting, Appendix S).", "Steps to create a static group in Jamf, Kandji, Mosyle and Intune for Mac (2.4).", "Edge version of the Method 2a script, only if Find and Replace finds no `Google\\Chrome` (2.16).", "Mosyle menu path for uploading a custom profile (3-2.1).", "Script job menu path in SCCM/ConfigMgr, NinjaOne, Kaseya and PDQ (4-1C.1).", "Fullstory has verified the `v1` format in Google Admin (4-3.1).", "Time for an Intune platform script to run after sync (5-1.1, Troubleshooting).", "Check-in action for Jamf, Kandji, Mosyle and Intune for Mac (5-2.1).", "Fullstory confirms Edge accepts the Edge install line with `toolbar_state`, and the edited Edge script (2.16).", "Fullstory confirms the Intune Settings catalog profile (3-1B) and the Method 2a script, which also writes an install entry, do not conflict (Path 1B)."], "troubleIntro": "Find the symptom. Do the fix. Then return to the step that sent you here. If a fix says to contact Fullstory, stop work on that computer until Fullstory replies.", "precautions": ["**CAUTION:** Copy every value from the Setup Guide. Never type a value by hand.", "**CAUTION:** All four settings come from one Setup Guide download. Each download has a new `timestamp` and `securityKey`. Never mix values from two downloads.", "**CAUTION:** Setting names are case-sensitive. `orgId` is correct. `orgID` fails.", "**CAUTION:** The Setup Guide contains a security key. Store it like a password. Delete every copy in step 6.5.", "**NOTE:** Edge applies to Windows only. On Mac, and through Google Admin, deploy to Chrome only.", "**NOTE:** Chrome and Edge do not share settings. On Windows, do every step once for Chrome and once for Edge, if both are in scope.", "**NOTE:** Never deploy the same browser on the same computers through two paths."]};
+const KEY="wf-setup-v2";
+const PATHS={GP:"Windows · Group Policy",SC:"Windows · Intune (Microsoft 365) or another tool",MAC:"Mac",GA:"Google Admin"};
+const MOVES=[["m1","1","Download"],["m2","2","Pilot"],["m3","3","Verify"],["m4","4","Roll out"]];
+let S={path:null,browser:null,done:{},passes:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const V=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let COPY=[];
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1400)};
+const ft=s=>s;
+function md(raw){
+ return String(raw).split(/(`[^`]+`)/).map(part=>{
+  if(/^`[^`]+`$/.test(part)){const c=part.slice(1,-1);const i=COPY.push(c)-1;return '<code class="cp" data-i="'+i+'" title="Click to copy">'+esc(c)+'</code>'}
+  return esc(part).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\[ASK: ([^\]]+)\]/g,'<span class="ask">Ask Fullstory: $1</span>');
+ }).join("");
+}
+const IC={
+ key:'<svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="6" fill="#fffdf8" stroke="#0e3c3c" stroke-width="3"/><circle cx="24" cy="32" r="7" fill="#ffa12f" stroke="#0e3c3c" stroke-width="3"/><path d="M31 32h17M42 32v6M48 32v5" stroke="#0e3c3c" stroke-width="3" stroke-linecap="round"/></svg>',
+ push:'<svg viewBox="0 0 64 64"><rect x="4" y="24" width="18" height="18" rx="4" fill="#0e3c3c"/><path d="M22 33L44 14M22 33h20M22 33l22 19" stroke="#07c799" stroke-width="3" fill="none"/><rect x="42" y="8" width="18" height="12" rx="2" fill="#fffdf8" stroke="#0e3c3c" stroke-width="3"/><rect x="42" y="27" width="18" height="12" rx="2" fill="#fffdf8" stroke="#0e3c3c" stroke-width="3"/><rect x="42" y="46" width="18" height="12" rx="2" fill="#fffdf8" stroke="#0e3c3c" stroke-width="3"/></svg>',
+ piece:'<svg viewBox="0 0 64 64"><path d="M14 16h10a6 6 0 0 1 12 0h12v12a6 6 0 0 1 0 12v12H14z" fill="#07c799" stroke="#0e3c3c" stroke-width="3" stroke-linejoin="round"/></svg>',
+ keys:'<svg viewBox="0 0 64 64">'+[10,24,38,52].map(x=>'<g transform="translate('+(x-6)+',14)"><circle cx="6" cy="6" r="5" fill="#ffa12f" stroke="#0e3c3c" stroke-width="2.5"/><path d="M6 11v24M6 28h5M6 33h4" stroke="#0e3c3c" stroke-width="2.5" stroke-linecap="round"/></g>').join("")+'</svg>',
+ check:'<svg viewBox="0 0 64 64"><circle cx="27" cy="27" r="17" fill="#fffdf8" stroke="#0e3c3c" stroke-width="4"/><path d="M39 39l15 15" stroke="#0e3c3c" stroke-width="6" stroke-linecap="round"/><path d="M19 27l6 6 11-12" stroke="#07c799" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ roll:'<svg viewBox="0 0 64 64">'+[[4,8],[24,8],[44,8],[14,34],[34,34]].map(p=>'<rect x="'+p[0]+'" y="'+p[1]+'" width="16" height="12" rx="2" fill="#fffdf8" stroke="#0e3c3c" stroke-width="2.5"/><path d="M'+(p[0]+4)+' '+(p[1]+6)+'l3 3 6-6" stroke="#07c799" stroke-width="2.5" fill="none"/>').join("")+'</svg>',
+ route:'<svg viewBox="0 0 64 64"><path d="M6 32h12l14-18h26M18 32h40M18 32l14 18h26" stroke="#0e3c3c" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="6" cy="32" r="5" fill="#07c799" stroke="#0e3c3c" stroke-width="3"/></svg>'
+};
+const LG={win:'<svg viewBox="0 0 24 24"><g fill="#0078D4"><rect x="1" y="1" width="10.5" height="10.5"/><rect x="12.5" y="1" width="10.5" height="10.5"/><rect x="1" y="12.5" width="10.5" height="10.5"/><rect x="12.5" y="12.5" width="10.5" height="10.5"/></g></svg>',mac:'<svg viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" fill="#1d1d1f"/></svg>',gad:'<svg viewBox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="#4285F4"/></svg>',chrome:'<svg viewBox="0 0 24 24"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0z" fill="#EA4335"/><path d="M1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29z" fill="#34A853"/><path d="M15.273 7.636a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364z" fill="#FBBC04"/><circle cx="12" cy="12" r="4.36" fill="#4285F4"/></svg>',edge:'<svg viewBox="0 0 24 24"><defs><linearGradient id="eg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35C1F1"/><stop offset=".55" stop-color="#1B8FD8"/><stop offset="1" stop-color="#0C59A4"/></linearGradient><linearGradient id="eg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2BB673"/><stop offset="1" stop-color="#5FE3A1"/></linearGradient></defs><path d="M12 1.2C5.9 1.2 1.2 5.9 1.2 12c0 2 .5 3.8 1.4 5.4C3.4 12.3 7 9.4 11.4 9.4c3.5 0 6 1.8 6 4.1 0 1.2-.7 2-1.8 2.4 1.8.9 4.4.4 5.7-1.6.9-1.3 1.5-2.8 1.5-4.6C22.8 5.5 18 1.2 12 1.2z" fill="url(#eg1)"/><path d="M2.6 17.4c1.9 3.4 5.4 5.6 9.4 5.6 4.1 0 7.7-2.2 9.6-5.5-3.3 2.1-8.7 1.9-10.9-1.3-1.3-1.9-.9-4.5.9-5.9-4.1.3-7.5 3-9 7.1z" fill="url(#eg2)"/></svg>'};
+const MICON={m1:IC.key,m2:IC.push,m3:IC.check,m4:IC.roll};
+
+/* copy blocks */
+const LINE={chrome:'{"nogljdbkojcjpfmbefjddedljhnckonp":{"installation_mode":"force_installed","toolbar_pin":"force_pinned","update_url":"https://clients2.google.com/service/update2/crx"}}',
+ edge:'{"nogljdbkojcjpfmbefjddedljhnckonp":{"installation_mode":"force_installed","toolbar_state":"force_shown","update_url":"https://clients2.google.com/service/update2/crx"}}'};
+const KEYPATH={chrome:"SOFTWARE\\Policies\\Google\\Chrome\\3rdparty\\extensions\\nogljdbkojcjpfmbefjddedljhnckonp\\policy\\v1",edge:"SOFTWARE\\Policies\\Microsoft\\Edge\\3rdparty\\extensions\\nogljdbkojcjpfmbefjddedljhnckonp\\policy\\v1"};
+const GABLOCK='{\n  "v1": {\n    "Value": {\n      "orgId": "PASTE orgId",\n      "workforceUrl": "PASTE workforceUrl",\n      "timestamp": "PASTE timestamp",\n      "securityKey": "PASTE securityKey"\n    }\n  }\n}';
+const EDGE_PS="# Fullstory Workforce for Microsoft Edge\n# Paste the four values from the table under \"Method 2c\" in your Windows Setup Guide. Keep the quotes.\n$orgId        = \"PASTE orgId\"\n$timestamp    = \"PASTE timestamp\"\n$securityKey  = \"PASTE securityKey\"\n$workforceUrl = \"PASTE workforceUrl\"\n\n$ErrorActionPreference = \"Stop\"\nforeach ($v in @($orgId, $timestamp, $securityKey, $workforceUrl)) {\n  if ([string]::IsNullOrWhiteSpace($v) -or $v -like \"PASTE*\") { throw \"Paste all four values from your Setup Guide first.\" }\n}\nif (-not [Environment]::Is64BitProcess) { throw \"Run this in 64-bit PowerShell.\" }\n\n$id   = \"nogljdbkojcjpfmbefjddedljhnckonp\"\n$edge = \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\"\nNew-Item -Path $edge -Force | Out-Null\n\n$existing = (Get-ItemProperty -Path $edge -Name ExtensionSettings -ErrorAction SilentlyContinue).ExtensionSettings\nif ($existing -and $existing -notmatch $id) { throw \"Edge already has an ExtensionSettings policy. In the guide, go back to the extension check and choose Yes.\" }\n\n$rule = '{\"' + $id + '\":{\"installation_mode\":\"force_installed\",\"toolbar_state\":\"force_shown\",\"update_url\":\"https://clients2.google.com/service/update2/crx\"}}'\nSet-ItemProperty -Path $edge -Name ExtensionSettings -Value $rule -Type String\n\n$key = \"$edge\\3rdparty\\extensions\\$id\\policy\\v1\"\nNew-Item -Path $key -Force | Out-Null\n$values = [ordered]@{ orgId = $orgId; timestamp = $timestamp; securityKey = $securityKey; workforceUrl = $workforceUrl }\nforeach ($name in $values.Keys) { Set-ItemProperty -Path $key -Name $name -Value $values[$name].Trim() -Type String }\n\nWrite-Output \"Fullstory Workforce for Edge: install rule and four settings written.\"";
+const CHECKS=(D.appW||[]).filter(s=>s.k==="code").map(s=>s.t);
+const checkScript=()=>CHECKS[S.browser==="edge"?1:0]||"";
+const E=()=>S.browser==="edge",BRN=()=>E()?"Edge":"Chrome",POL=()=>E()?"edge://policy":"chrome://policy";
+
+/* the cards: t = the one-line instruction, see = what you should see, how = detail steps, fix = if it fails */
+const ENTRY=b=>LINE[b].slice(1,-1);
+const MACENTRY=b=>'<key>nogljdbkojcjpfmbefjddedljhnckonp</key>\n<dict>\n  <key>installation_mode</key>\n  <string>force_installed</string>\n  <key>'+(b==="edge"?"toolbar_state":"toolbar_pin")+'</key>\n  <string>'+(b==="edge"?"force_shown":"force_pinned")+'</string>\n  <key>update_url</key>\n  <string>https://clients2.google.com/service/update2/crx</string>\n</dict>';
+const EDGE_PS_SET=()=>EDGE_PS.split("\n").filter(l=>!/ExtensionSettings|\$rule|^New-Item -Path \$edge/.test(l)).join("\n").replace("install rule and four settings written","four settings written (install rule left to your existing policy)").replace(/\n{3,}/g,"\n\n");
+const isMerge=()=>!!(S.ext&&S.ext[pkey()]==="merge");
+function baseCards(m){
+ const p=S.path,e=E(),GN=e?"Workforce Edge":"Workforce",gt=p==="MAC"?"mac":"win",reuse=S.dl&&S.dl[gt]&&S.dl[gt]!==pkey();
+ const C=[],mg=isMerge();
+ if(m==="m1"){
+  if(reuse)C.push({id:"file",t:"Use the Setup Guide you already downloaded. Do not download a new one.",see:"The same file you used on your earlier pass.",
+   how:["Each download issues a new security key. Two downloads in play means mixed keys, and activation breaks.","Already deleted it? Download once, then use that new file for every remaining pass."]});
+  else C.push({id:"file",t:"Download your Setup Guide from Workforce, once per computer type.",see:"One file named like `extension-"+(p==="MAC"?"macos":"windows")+"-secret-<org ID>.md` in Downloads.",scr:"dl",
+   how:["Go to `app.fullstory.com` and sign in.","Click your company's name at the top left, then **Settings**.","Click **Policy**."+(E()?" The page title says Chrome. The Windows Setup Guide also serves Edge.":""),"Click **"+(p==="MAC"?"macOS":"Windows")+" Setup Guide**. Click it once.","Keep this file private: it holds your company's security key. You will delete it at the end."],
+   fix:["**Settings is missing:** ask your company's Workforce admin to make you an admin.","**You clicked it twice:** every download issues a new key. Delete all copies, download once more, and use only that file."]});
+ }
+ if(m==="m2"){
+  C.push({id:"test",t:"Put 1 to 3 test computers in a test group.",
+   how:[p==="GP"?"In Active Directory Users and Computers, create an OU named `Workforce Test` and move the test computers into it. Write down where each one came from.":p==="SC"?"In Intune or your tool, create a device group that holds only the test computers.":p==="MAC"?"In your MDM, create a static group that holds only the test Macs.":"In the Google Admin console, create an OU and move 1 to 3 test users (or enrolled browsers) into it.","Every test computer needs "+BRN()+" installed and must reach the Chrome Web Store."].concat(E()?["**Edge only:** each computer must be joined to your Active Directory domain. On other Windows computers, Microsoft lets Edge force-install only extensions from its own Edge Add-ons site, and Workforce installs from the Chrome Web Store. [ASK: Workforce on Intune-only (Entra-joined) computers in Edge]"]:[]),
+   fix:["No test computers yet? Pick one low-risk computer. Never test on everyone at once."]});
+  if(p==="GA")C.push({id:"clash",t:"Make sure no Windows or Mac policy already manages extensions.",see:"`ExtensionSettings` is not listed, or it is listed with Source Cloud.",scr:"2.7",
+   how:["On a test computer, open "+BRN()+" and go to `"+POL()+"`.","In the search box, type `ExtensionSettings`."],
+   fix:["**Listed with Source Platform:** a Windows or Mac tool also manages extensions, and by default it wins over Google Admin, so Workforce would never install. Add Workforce to that tool's policy instead: start a new path with **Group Policy or an MDM** and choose **Yes** at this check."]});
+  else C.push({id:"clash",t:"Check whether your company already manages extensions.",see:"Pick the answer that matches what you find.",scr:"2.7",choice:[["clean","No, not listed"],["merge","Yes, ExtensionSettings is listed"]],
+   how:["On a computer with your company's usual policies, open "+BRN()+" and go to `"+POL()+"`.","In the search box, type `ExtensionSettings`.","**Not listed:** choose **No**. Only `ExtensionInstallForcelist`, `ExtensionInstallAllowlist` or `ExtensionInstallBlocklist` showing is fine: Workforce's rule is a separate policy and takes priority for Workforce alone.","**Listed:** choose **Yes**. That policy is one block of text for every extension, and two copies do not combine: one silently replaces the other, removing either your extensions or Workforce. So you will add Workforce inside the existing one instead of creating a second."],
+   fix:["**Not sure which tool sets it:** the **Source** column in `"+POL()+"` says Platform for Group Policy, Intune or an MDM, and Cloud for Google Admin."]});
+  if(p==="GP"){
+   C.push({id:"tpl",t:"Add the "+BRN()+" policy templates to your Central Store.",see:e?"`msedge.admx` is in PolicyDefinitions, `msedge.adml` in its `en-US` folder.":"`chrome.admx` and `google.admx` are in PolicyDefinitions, their `.adml` files in `en-US`.",scr:e?"2.14":"2.13",
+    how:e?["Go to `https://www.microsoft.com/en-us/edge/business/download`.","Under Windows 64-bit, click the blue link **Download Windows 64-bit Policy**. Not the black Download button: that installs the browser.","Open `MicrosoftEdgePolicyTemplates.cab`, then the `.zip` inside it, then `windows\\admx`.","Copy `msedge.admx` to `\\\\<your domain>\\SYSVOL\\<your domain>\\Policies\\PolicyDefinitions\\` and `en-US\\msedge.adml` to its `en-US` folder. Already there? Skip this."]
+     :["Go to `https://chromeenterprise.google/download/`.","Click **Download Chrome**, then the **Management** tab.","Under Policy templates choose **Chrome ADM/ADMX templates**, then click **Accept and download**.","Extract `policy_templates.zip` and open `windows\\admx`.","Copy `chrome.admx` and `google.admx` to `\\\\<your domain>\\SYSVOL\\<your domain>\\Policies\\PolicyDefinitions\\`, and `en-US\\chrome.adml` and `en-US\\google.adml` to its `en-US` folder. Already there? Skip this."],
+    fix:["**No PolicyDefinitions folder in SYSVOL:** copy the files to `C:\\Windows\\PolicyDefinitions\\` (and `en-US`) on the computer where you run Group Policy Management instead."]});
+   C.push({id:"gpo",t:"Create a GPO named `"+GN+"`. Do not link it yet.",see:"`"+GN+"` appears under Group Policy Objects.",scr:"3-1A.2",
+    how:["Open **Group Policy Management** (`gpmc.msc`).","Go to your domain, right-click **Group Policy Objects**, click **New**.","Name it `"+GN+"`, click **OK**."].concat(e?["Edge gets its own GPO, so it reaches only your test group first, even if Chrome is already rolled out."]:[]),
+    fix:["**Group Policy Management is missing:** install the RSAT Group Policy Management tools, or work on a domain controller."]});
+   if(mg)C.push({id:"rule",t:"Add Workforce to the GPO that already manages extensions.",see:"The setting saves, and `"+POL()+"` later lists your other extensions and Workforce.",copy:[["Search every GPO",'Get-GPOReport -All -ReportType Xml | Select-String "extension management"'],["Workforce entry",ENTRY(S.browser)]],
+    how:["Find that GPO: run the search below in PowerShell on a computer with Group Policy Management. The result names the GPO.","Edit that GPO. Go to **Computer Configuration > Policies > Administrative Templates > "+(e?"Microsoft Edge":"Google > Google Chrome")+" > Extensions** and double-click **Configure extension management settings**.","Copy its text into Notepad. Just before the very last `}`, type a comma, then paste the Workforce entry below.","Paste the result back over the old text. Click **OK**.","Do not add an install rule to `"+GN+"`. It holds only the four settings."].concat(S.mode==="all"?[]:["Heads up: that existing policy reaches more computers than your test group, so the Workforce icon may appear on them too. Without the four settings it stays inactive there until you roll out."]),
+    fix:["**The policy shows an error in `"+POL()+"`:** a comma is missing or extra. The text must start with `{`, end with `}`, and have one comma between entries.","**Your other extensions disappeared:** the old text was replaced instead of added to. Put it back from your notes, then add the entry again."]});
+   else C.push({id:"rule",t:"Add the "+BRN()+" install rule to the GPO.",see:"The setting shows State: Enabled.",scr:"gp-rule",copy:[[BRN()+" install line",LINE[S.browser]]],
+    how:["Right-click `"+GN+"`, click **Edit**.","Go to **Computer Configuration > Policies > Administrative Templates > "+(e?"Microsoft Edge":"Google > Google Chrome")+" > Extensions**.","Double-click **Configure extension management settings**. Select **Enabled**.","Paste the "+BRN()+" install line below into the text box. Click **OK**."],
+    fix:["**No "+(e?"Microsoft Edge":"Google")+" folder:** the templates are missing. Redo the policy templates card in this step.","**The page later shows an error:** paste the line again with the Copy button. A single missing character breaks it."]});
+   C.push({id:"reg",t:mg?"Add the four settings as registry items in the `"+GN+"` GPO.":"Add the four settings as registry items in the same GPO.",see:"Exactly four items: `orgId`, `timestamp`, `securityKey`, `workforceUrl`.",scr:"gp-reg",copy:[["Key Path ("+BRN()+")",KEYPATH[S.browser]],["Value name 1","orgId"],["Value name 2","timestamp"],["Value name 3","securityKey"],["Value name 4","workforceUrl"]],
+    how:["In the same editor, go to **Computer Configuration > Preferences > Windows Settings > Registry**.","Right-click **Registry**, click **New > Registry Item**.","Set **Action** Replace, **Hive** HKEY_LOCAL_MACHINE, **Value type** REG_SZ.","Paste the **Key Path** and **Value name** from below. Copy **Value data** from the table under **Method 2c** in your Setup Guide. Click **OK**.","Repeat for all four names."],
+    fix:["**A name is spelled differently:** double-click it and paste the name again. Capitals matter: `orgID` fails.","**More than four items under this Key Path:** delete the extra ones."]});
+   C.push({id:"link",t:"Link `"+GN+"` to your test group.",see:"`"+GN+"` appears under your test OU with Link Enabled: Yes.",scr:"3-1A.3",
+    how:["Right-click your test OU, click **Link an Existing GPO**.","Select `"+GN+"`, click **OK**. The install rule and the four settings now go out together."]});
+  }
+  if(p==="SC"){
+   if(mg)C.push({id:"mrg",t:"Add Workforce to the profile that already manages extensions.",see:"The profile saves, and `"+POL()+"` later lists your other extensions and Workforce.",copy:[["Workforce entry",ENTRY(S.browser)]],
+    how:["In Intune, go to **Devices > Configuration** and search the profiles for `extension management`. Open the one that sets **Configure extension management settings** for "+BRN()+". In another tool, find the policy that sets ExtensionSettings.","Copy its value into Notepad. Just before the very last `}`, type a comma, then paste the Workforce entry below.","Paste the result back over the old value and save. The test computers must be in that profile\'s groups."].concat(S.mode==="all"?[]:["Heads up: that existing policy reaches more computers than your test group, so the Workforce icon may appear on them too. Without the four settings it stays inactive there until you roll out."]),
+    fix:["**The policy shows an error in `"+POL()+"`:** a comma is missing or extra. The value must start with `{`, end with `}`, and have one comma between entries."]});
+   if(e)C.push({id:"ps",t:"Save the Workforce Edge script below as `workforce-edge.ps1`, with your four values pasted in.",see:"The file has your four values and no `PASTE` text left.",copy:[["Edge script",mg?EDGE_PS_SET():EDGE_PS]],
+    how:["Copy the script below into Notepad.","Replace each `PASTE …` with the matching value from the table under **Method 2c** in your Windows Setup Guide. Keep the quotes.","Save as `workforce-edge.ps1`, with Save as type: **All files**.","Keep this file private: it now holds your security key. [ASK: Fullstory has tested this Edge script]"],
+    fix:["**It saved as .txt:** rename it, with file extensions shown in File Explorer.","**The script says \"Paste all four values\":** one value still says PASTE or is empty.","**The script says Edge already has an ExtensionSettings policy:** go back to the extension check in this step, choose **Yes**, and use the script it gives you."]});
+   else C.push({id:"ps",t:"Save the Setup Guide's script as `workforce-chrome.ps1`.",see:"The file name ends in `.ps1`, not `.txt`.",
+    how:["Open your Windows Setup Guide. Find the PowerShell script under **Method 2a**.","Copy all of it into Notepad.","Save as `workforce-chrome.ps1`, with Save as type: **All files**."].concat(mg?["Your install rule now lives in your existing policy. [ASK: Fullstory confirms the Setup Guide script will not replace an existing ExtensionSettings value]"]:[]),
+    fix:["**It saved as .txt:** rename it, with file extensions shown in File Explorer."]});
+   C.push({id:"run",t:"Run the script on your test group as SYSTEM, in 64-bit PowerShell.",see:"Your tool reports success, or PowerShell prints \"Fullstory Workforce extension configuration applied successfully.\"",scr:"4-1B.1",
+    how:["**Intune:** **Devices > Scripts and remediations > Platform scripts > Add > Windows 10 and later**. Upload the file. Run using logged-on credentials: **No**. Enforce signature check: **No**. Run in 64-bit: **Yes**. Assign to your test group.","**Another tool** (SCCM, NinjaOne, Kaseya, PDQ): create a script job for the file, run as SYSTEM in 64-bit, target your test group. [ASK: menu path per tool]","**By hand:** open PowerShell as administrator in the file's folder and run `powershell -ExecutionPolicy Bypass -File .\\workforce-"+(e?"edge":"chrome")+".ps1`.","It installs the extension and writes the four settings in one run."],
+    fix:["**Access denied:** it did not run as administrator or SYSTEM.","**Settings land in the wrong place:** it ran in 32-bit PowerShell. Set 64-bit."]});
+  }
+  if(p==="MAC"){
+   C.push({id:"mc",t:"Save the Setup Guide's profile as `workforce.mobileconfig`.",see:"The file name ends in `.mobileconfig`.",
+    how:["Open your macOS Setup Guide. Copy the full XML under **Step 1: Copy the Template**.","In TextEdit, choose **Format > Make Plain Text**, paste, and save as `workforce.mobileconfig`.","Do not change any value in it."].concat(mg?["Then remove its install rule: delete the line `<key>ExtensionSettings</key>` and the whole `<dict>` … `</dict>` block right after it. Keep the `3rdparty` section with your four settings. [ASK: confirm against the real Setup Guide template]"]:[]).concat(["Optional check in Terminal: `xmllint --noout workforce.mobileconfig` prints nothing when the file is valid."])});
+   if(mg)C.push({id:"mrg",t:"Add Workforce to your MDM profile that already manages Chrome extensions.",see:"The profile saves, and `chrome://policy` later lists your other extensions and Workforce.",copy:[["Workforce entry (XML)",MACENTRY(S.browser)]],
+    how:["In your MDM, open the existing Chrome (`com.google.Chrome`) profile that sets `ExtensionSettings`.","Inside its `ExtensionSettings` `<dict>`, paste the Workforce entry below, next to the other extension entries.","Save the profile. The test Macs must be in its scope."].concat(S.mode==="all"?[]:["Heads up: that existing policy reaches more computers than your test group, so the Workforce icon may appear on them too. Without the four settings it stays inactive there until you roll out."]),
+    fix:["**The profile will not save:** a `<dict>` or `<key>` is unbalanced. Paste the entry again with the Copy button, between two existing entries."]});
+   C.push({id:"up",t:"Upload it to your MDM as a custom profile, scoped to the test group.",see:"The profile is saved and set to install automatically.",scr:"3-2.1",
+    how:["**Jamf Pro:** Computers > Configuration Profiles > **Upload** (not New). Then Scope: your test group.","**Kandji:** Library > Custom Profiles > Add, then upload.","**Intune for Mac:** Devices > macOS > Configuration profiles > Create > Templates > Custom, then upload.","**Mosyle:** [ASK: Mosyle menu path]",(mg?"This file carries the four settings. The install rule is in your existing profile.":"This one file carries the install rule and the four settings.")]});
+  }
+  if(p==="GA"){
+   C.push({id:"mgd",t:"Make sure the test browser is managed by your company.",see:"`chrome://management` says the browser is managed by your company's domain.",
+    how:["On a test computer, open Chrome and go to `chrome://management`."],
+    fix:["**It does not say managed:** Google Admin policies will not reach this browser. If people sign in to Chrome with company accounts, have the test user sign in. If browsers are enrolled, enroll this one in Chrome Enterprise Core first. [ASK: link to enrollment steps]"]});
+   C.push({id:"add",t:"Force-install Workforce on your test OU.",see:"Workforce is listed with Force install + pin.",scr:"ga-add",
+    how:["Sign in to `admin.google.com`. Go to **Devices > Chrome > Apps & extensions**.","Pick **Users & browsers** if people sign in to Chrome with company accounts, or **Managed browsers** if browsers are enrolled.","Select your test OU on the left.","Click **+ > Add Chrome app or extension by ID**. Enter `nogljdbkojcjpfmbefjddedljhnckonp`, From the Chrome Web Store. **Save**.","Set **Installation policy** to **Force install + pin to browser toolbar**."]});
+   C.push({id:"pol",t:"Paste the four settings into Policy for extensions.",see:"Google Admin saves without an error.",copy:[["Policy block",GABLOCK]],
+    how:["In the Workforce panel, find **Policy for extensions**.","Paste the block below.","Replace each `PASTE …` with the value copied from your Setup Guide. Keep the quotes.","Click **Save**. [ASK: Fullstory has verified this format]"]});
+  }
+ }
+ if(m==="m3"){
+  if(p==="GP")C.push({id:"in",t:"On a test computer, open Command Prompt as administrator and run `gpupdate /force`.",see:"\"Computer Policy update has completed successfully.\""});
+  if(p==="SC")C.push({id:"in",t:"Wait until your tool shows the script ran on a test computer.",see:"Success for that computer in your tool's report.",how:["On Intune you can speed it up: on the test computer open **Settings > Accounts > Access work or school**, select the account, **Info > Sync**."]});
+  if(p==="MAC")C.push({id:"in",t:"Wait for the profile to reach a test Mac.",see:"The Workforce profile is listed in System Settings > General > Device Management.",scr:"5-2.1",how:["Open **System Settings > General > Device Management** on the test Mac. [ASK: how to force a check-in per MDM]"]});
+  C.push({id:"pol",t:"Restart "+BRN()+" completely and open "+POL()+".",see:"**ExtensionSettings** with Status OK, and a section for `nogljdbkojcjpfmbefjddedljhnckonp` listing `v1` with your four settings.",scr:"5-1.5",copy:p==="GP"||p==="SC"?[[BRN()+" check script",checkScript()]]:null,
+   how:[p==="MAC"?"Press Command+Q in "+BRN()+".":p==="GA"?"Quit Chrome completely. Windows: close every window, then end Chrome in Task Manager. Mac: press Command+Q. Chromebook: sign out and back in.":"Close every "+BRN()+" window. In Task Manager, end any "+BRN()+" process still running.","Open "+BRN()+", go to `"+POL()+"`, click **Reload policies**."],
+   fix:["**Not listed yet:** wait a minute and reload, up to three times."].concat(p==="GP"||p==="SC"?["**Still wrong:** open PowerShell as administrator, paste the "+BRN()+" check script (under Show me how), press Enter. Each FAIL line names the problem. See the reference page for what each one means."]:p==="MAC"?["**Still wrong:** in Terminal run `sudo defaults read \"/Library/Managed Preferences/com.google.Chrome.extensions.nogljdbkojcjpfmbefjddedljhnckonp\"`. All four settings should show. If not, delete the profile and upload the Setup Guide file again."]:["**Still wrong:** check that you saved, and that the test user is in the test OU."])});
+  C.push({id:"icon",t:"Click the Workforce icon in the toolbar.",see:"It says **Fullstory Workforce**. It does not say \"Not Activated.\"",scr:"5-1.6",
+   fix:["**No icon:** the install rule has not arrived. Go back one card.","**No icon, but the policy shows OK:** the browser could not download the extension. Make sure the computer can reach the Chrome Web Store (`clients2.google.com`), then restart the browser.","**\"Not Activated\":** the four settings are missing or wrong. Copy all four again from the same Setup Guide download."]});
+  C.push({id:"wfapp",t:"Find the test user in Workforce under Employees.",see:"They are listed, with a Last ping a few minutes old.",scr:"wf-search",
+   how:["In Workforce (`app.fullstory.com`), click **Employees** at the top.","Search for the person signed in on the test computer.","**Last ping** shows the extension is checking in. **Last capture** shows it is recording work.","Status shows **Activated** only for people invited by email. For your rollout, `--` is normal."],
+   fix:["**Not listed yet:** have them use the browser for a few minutes, then search again.","**Still not listed:** Workforce lists people once it can identify them, through a managed browser profile with Okta, Entra ID, Salesforce or Duo sign-in. [ASK: how unidentified browsers appear]"]});
+ }
+ if(m==="m4"){
+  C.push({id:"clash2",t:"Check, from your console, that nothing else manages extensions for your target groups.",see:"Nothing found outside the Workforce policies.",
+   how:[p==="GP"?"Open PowerShell on a computer with Group Policy Management and run the command below. It searches every GPO in the domain.":p==="SC"?"In Intune, go to **Devices > Configuration** and search the profiles for `extension management`. Check which groups each result is assigned to. Do the same in any other tool you use.":p==="MAC"?"In your MDM, look for any existing profile with a Chrome (`com.google.Chrome`) payload scoped to the target groups.":"In **Devices > Chrome > Apps & extensions**, select the parent OU and look for an extension policy already set there or inherited.",
+    p==="GP"?"Any result other than your Workforce GPOs is a possible conflict.":"Anything other than the Workforce policies is a possible conflict."],
+   copy:p==="GP"?[["Search every GPO",'Get-GPOReport -All -ReportType Xml | Select-String "extension management"']]:null,
+   fix:["**Another GPO or profile also sets extension management for those groups:** only one of them applies. Add the Workforce entry to it as well, the same way as in the Pilot step, or those computers will not get Workforce (or will lose their other extensions)."]});
+  C.push({id:"wave1",t:"Wave 1: send it to one pilot group.",see:"The pilot group is added. Let some time pass so people use their browsers.",
+   how:["Pick one group, such as a department or about 10% of computers.",p==="GP"?"In Group Policy Management, right-click the pilot OU, **Link an Existing GPO**, select `"+GN+"`.":p==="SC"?"Add the pilot group to the script's assignment.":p==="MAC"?"Add the pilot group to the profile's scope.":"Apply the same Workforce settings to the pilot OU."]});
+  C.push({id:"proof",t:"Check Workforce: the pilot group appears under Employees.",see:"The employee count grows by about the size of the pilot group, and each person shows a recent Last ping.",scr:"wf-emp",
+   how:["Let some time pass so people use their browsers.","In Workforce (`app.fullstory.com`), click **Employees**. The count at the top says how many people Workforce sees.","Click **Export** and compare the list with the people in your pilot group.","Status `--` is normal for a policy rollout. **Activated** appears only for email invitations."],
+   fix:["**A few people are missing:** they may not have used the browser yet, or Workforce cannot identify them yet (it needs a managed browser profile with Okta, Entra ID, Salesforce or Duo sign-in). Let some time pass and check again.",
+    "**Many people are missing:** take one missing person's computer through step 3 (Verify). Whatever it shows usually fixes the rest.",
+    p==="SC"?"**To find which computers failed:** in Intune, open the script under **Platform scripts** and check **Device status**.":p==="MAC"?"**To find which Macs failed:** open the profile in your MDM and check its status per device.":p==="GA"?"**To find which browsers failed:** **Devices > Chrome > Reports > Apps & extensions usage**.":"**To check one computer remotely:** run the Windows check script on it (Reference page)."]});
+  C.push({id:"wave2",t:"Wave 2: send it to everyone else.",see:"All target groups are added.",
+   how:[p==="GP"?"Link `"+GN+"` to the remaining target OUs, then move the test computers back where they came from.":p==="SC"?"Add the remaining target groups to the script's assignment.":p==="MAC"?"Add the remaining target groups to the profile's scope.":"Apply the same Workforce settings to the parent OU.","Let some time pass, then check Workforce > Employees again. The count should match your rollout."]});
+  C.push({id:"del",t:"After your last browser and computer type, delete every copy of the Setup Guide.",
+   how:["Setting up another browser or computer type next? Keep the file until that pass is done.","Then delete the Setup Guide from Downloads, email and shared folders.",p==="SC"?"Delete the .ps1 files, and any copy your tool keeps.":p==="MAC"?"Delete `workforce.mobileconfig`.":"Nothing else to delete.","Empty the Trash or Recycle Bin."]});
+ }
+ return C;
+}
+
+const ALLREP=[["so it reaches only your test group first, even if Chrome is already rolled out.","so Chrome and Edge stay separate."],["your test group","your target groups"],["the test group","your target groups"],["your test OU","your target OUs"],["test OU","target OUs"],["a test computer","one of your computers"],["the test computer","that computer"],["a test Mac","one of your Macs"],["the test Mac","that Mac"],["Find the test user in","Find that computer's user in"],["the test user","the user"],["test computers","target computers"],["test browser","browser"]];
+function allify(s){if(typeof s!=="string")return s;ALLREP.forEach(r=>{s=s.split(r[0]).join(r[1])});return s}
+function cards(m){
+ const C=baseCards(m);if(S.mode!=="all")return C;
+ const p=S.path,out=[];
+ C.forEach(c0=>{const c=Object.assign({},c0,{t:allify(c0.t),see:allify(c0.see),how:c0.how&&c0.how.map(allify),fix:c0.fix&&c0.fix.map(allify)});
+  if(m==="m2"&&c.id==="test"){out.push({id:"test",t:"Pick the groups you will deploy to.",how:[p==="GP"?"Note the OUs that hold the target computers.":p==="SC"?"Pick the device groups in Intune or your tool.":p==="MAC"?"Pick the Mac groups in your MDM.":"Pick the OUs in the Google Admin console.","Every computer needs "+BRN()+" installed and must reach the Chrome Web Store."]});return}
+  out.push(c);
+  if(m==="m2"&&c.id==="clash"){const k=baseCards("m4").find(x=>x.id==="clash2");if(k)out.push(Object.assign({},k,{t:"Check, from your console, that nothing else manages extensions for your target groups."}))}
+ });
+ if(m==="m4"){const pr=out.find(c=>c.id==="proof"),dl=out.find(c=>c.id==="del");
+  return [Object.assign({},pr,{t:"Check Workforce: your people appear under Employees.",see:"The employee count grows as people use their browsers, each with a recent Last ping.",
+   how:["Let some time pass so people use their browsers.","In Workforce (`app.fullstory.com`), click **Employees**. The count at the top says how many people Workforce sees.","Click **Export** and compare the list with the people you deployed to.","Status `--` is normal for a policy rollout. **Activated** appears only for email invitations."]}),dl]}
+ return out;
+}
+function applyMode(){MOVES[1][2]=S.mode==="all"?"Deploy":"Pilot";MOVES[3][2]=S.mode==="all"?"Confirm":"Roll out"}
+
+/* state */
+const pkey=()=>S.path+"-"+S.browser+(S.mode==="all"?"-all":"");
+const isDone=(m,id)=>!!(S.done[pkey()]||{})[m+":"+id];
+const allDone=()=>MOVES.every(x=>cards(x[0]).every(c=>isDone(x[0],c.id)));
+function where(){if(!S.path)return null;for(const x of MOVES){const C=cards(x[0]),i=C.findIndex(c=>!isDone(x[0],c.id));if(i>-1)return {m:x[0],name:x[2],i:i+1,n:C.length}}return {m:"done",name:"Finish",i:0,n:0}}
+function progressPct(){if(!S.path)return 0;let t=0,d=0;MOVES.forEach(x=>cards(x[0]).forEach(c=>{t++;if(isDone(x[0],c.id))d++}));return t?Math.round(100*d/t):0}
+const passLabel=()=>PATHS[S.path]+" · "+BRN()+(S.mode==="all"?" · Full deployment":"");
+const resumeBtn=()=>{const w=where();if(!w)return "";return w.m==="done"?'<a class="cta" href="#done">Finish this pass →</a>':'<a class="cta" href="#'+w.m+'">Resume: '+esc(w.name)+', task '+w.i+' of '+w.n+' →</a>'};
+function chip(){document.getElementById("chip").innerHTML=S.path?'<a class="pill on" href="#path">'+esc(PATHS[S.path])+' · '+BRN()+'</a>':'<a class="pill" href="#path">Pick your path</a>'}
+function progV(){if(!S.path)return 0;let v=1;for(const x of MOVES){const C=cards(x[0]),n=C.filter(c=>isDone(x[0],c.id)).length;if(n===C.length){v+=1;continue}v+=C.length?n/C.length:0;break}return v}
+function drawProg(){
+ const P=document.getElementById("prog"),rail=document.getElementById("rail"),W=P.clientWidth,ids=["overview","path"].concat(MOVES.map(m=>m[0]));
+ let xs;const bs=ids.map(h=>rail.querySelector('a[data-h="'+h+'"] b'));
+ if(rail.offsetParent&&bs.every(Boolean)){const pr=P.getBoundingClientRect();xs=bs.map(b=>{const r=b.getBoundingClientRect();return r.left+r.width/2-pr.left})}
+ else xs=ids.map((_,i)=>24+i*(W-48)/(ids.length-1));
+ const v=progV(),f=Math.floor(v),fx=f>=xs.length-1?xs[xs.length-1]:xs[f]+(v-f)*(xs[f+1]-xs[f]);
+ const cur=(location.hash||"#overview").slice(1);
+ P.innerHTML='<i style="width:'+Math.max(0,fx)+'px"></i>'+xs.map((x,i)=>'<span class="pd'+(i<=v+1e-9?" on":"")+(ids[i]===cur?" cur":"")+'" style="left:'+x+'px"></span>').join("");
+ P.setAttribute("role","progressbar");P.setAttribute("aria-valuemin","0");P.setAttribute("aria-valuemax","5");P.setAttribute("aria-valuenow",String(Math.round(v*10)/10));P.setAttribute("aria-label","Progress");
+}
+window.addEventListener("resize",()=>drawProg());
+function railHtml(cur){
+ const r=[["overview","","Overview"],["path","","Your path"]].concat(MOVES.map(m=>[m[0],m[1],m[2]]));
+ return r.map(([h,n,t])=>{const ok=(MOVES.some(m=>m[0]===h)&&S.path&&cards(h).every(c=>isDone(h,c.id)))||((h==="overview"||h==="path")&&!!S.path);if(!n&&!ok)n=" ";const lk=!S.path&&MOVES.some(m=>m[0]===h);return '<a data-h="'+h+'" href="#'+(lk?"path":h)+'" class="'+(cur===h?"on":"")+(ok?" ok":"")+(lk?" lock":"")+'"'+(lk?' title="Choose your setup first"':'')+'>'+(n||ok?'<b>'+(ok?"✓":n)+'</b>':'')+t+'</a>'}).join("")+'<a href="#reference" class="'+(cur==="reference"?"on":"")+'"><b>?</b>Reference</a>';
+}
+
+/* views */
+let HP=null;
+function hero(){
+ const ink="#0e3c3c",F='font-family="Poppins,Segoe UI,system-ui,sans-serif"';
+ const badge=t=>'<circle cx="20" cy="20" r="14" fill="'+ink+'"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" '+F+'>'+t+'</text>';
+ const piece=(x,y,s)=>'<path transform="translate('+x+' '+y+') scale('+s+')" d="M0 4h10a6 6 0 0 1 12 0h10v12a6 6 0 0 1 0 12v12H0z" fill="#07c799" stroke="'+ink+'" stroke-width="'+(3/s)+'" stroke-linejoin="round"/>';
+ const logo=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+(s/630)+')"><rect width="630" height="630" rx="140" fill="#135050"/><path d="M556.5 429.089V389.072H389.976L533.376 306.854L534.211 306.372L514.171 271.751L369.903 354.451L452.7 212.014L453.181 211.179L418.817 191.459L418.335 191.17L335.057 334.442V169.074H294.879V334.603L212.115 192.134L211.633 191.299L177.269 211.018L176.787 211.307L260.065 354.579L116.633 272.361L115.798 271.879L95.7569 306.501L239.992 389.201H73.5001V429.121H223.677C266.199 424.721 289.034 401.052 300.724 381.942C309.492 367.586 313.442 353.648 315.048 346.325C316.654 353.648 320.604 367.586 329.372 381.942C341.063 401.019 363.897 424.689 406.516 429.121H556.5V429.089Z" fill="#fff"/></g>';
+ const mon=(x,y,w,h,cls)=>'<rect class="'+(cls||"")+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="#fff" stroke="'+ink+'" stroke-width="3"/><path d="M'+(x+w/2)+' '+(y+h)+'v5M'+(x+w/2-7)+' '+(y+h+6)+'h14" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>';
+ const p1='<svg viewBox="0 0 220 180" aria-hidden="true">'+badge("1")
+  +'<rect x="40" y="14" width="160" height="84" rx="9" fill="#fff" stroke="'+ink+'" stroke-width="4"/><path d="M40 34h160" stroke="'+ink+'" stroke-width="4"/><circle cx="54" cy="24" r="3.5" fill="'+ink+'"/><circle cx="66" cy="24" r="3.5" fill="'+ink+'"/>'
+  +''+logo(52,42,22)+'<rect x="80" y="49" width="60" height="8" rx="4" fill="#e7e0d2"/><rect x="54" y="68" width="110" height="8" rx="4" fill="#e7e0d2"/>'
+  +'<path d="M120 80v-0" stroke="none"/><path d="M62 132v26h116v-26" fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<g class="r1doc"><path d="M98 98h30l12 12v40H98z" fill="#fff" stroke="'+ink+'" stroke-width="3.5" stroke-linejoin="round"/><path d="M128 98v12h12" fill="none" stroke="'+ink+'" stroke-width="3"/>'+piece(104,113,0.45)
+  +[0,1,2,3].map(i=>'<circle cx="'+(106+i*8)+'" cy="140" r="3" fill="#ffa12f" stroke="'+ink+'" stroke-width="1.5"/>').join("")+'</g></svg>';
+ const ys=[30,77,124];
+ const p2='<svg viewBox="0 0 220 180" aria-hidden="true">'+badge("2")
+  +'<path d="M136 6Q141 92 218 100" fill="none" stroke="#135050" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 4"/>'
+  +'<text x="214" y="114" text-anchor="end" font-size="7" font-weight="600" fill="#135050" fill-opacity=".55" '+F+'>INTERNET</text>'
+  +'<rect x="66" y="22" width="58" height="150" rx="11" fill="none" stroke="#11ab85" stroke-width="2.5" stroke-dasharray="5 5"/>'
+  +'<text x="95" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#11ab85" letter-spacing="1" '+F+'>TEST</text>'
+  +ys.map(y=>'<path d="M46 93L73 '+(y+15)+'" stroke="'+ink+'" stroke-width="2" stroke-dasharray="4 4"/>').join("")
+  +ys.map(y=>'<path class="k2l2" d="M117 '+(y+15)+'L164 46" stroke="#07c799" stroke-width="2.5" stroke-dasharray="2 5.5" stroke-linecap="round"/>').join("")
+  +'<rect x="8" y="72" width="38" height="42" rx="8" fill="'+ink+'"/>'
+  +'<path d="M15 83h24M15 93h24M15 103h24" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/>'
+  +'<circle cx="33" cy="83" r="3.4" fill="#07c799"/><circle cx="22" cy="93" r="3.4" fill="#07c799"/><circle cx="30" cy="103" r="3.4" fill="#07c799"/>'
+  +'<text x="27" y="127" text-anchor="middle" font-size="8" font-weight="700" fill="'+ink+'" letter-spacing=".4" '+F+'>YOUR</text><text x="27" y="136" text-anchor="middle" font-size="8" font-weight="700" fill="'+ink+'" letter-spacing=".4" '+F+'>TOOL</text>'
+  +'<g class="k2store">'+[[170,41,9.5],[186,31,13],[201,41,8.5]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#fff" stroke="'+ink+'" stroke-width="5"/>').join("")
+  +'<rect x="169" y="37" width="33" height="13.5" fill="#fff" stroke="'+ink+'" stroke-width="5" stroke-linejoin="round"/>'
+  +[[170,41,9.5],[186,31,13],[201,41,8.5]].map(c=>'<circle cx="'+c[0]+'" cy="'+c[1]+'" r="'+c[2]+'" fill="#fff"/>').join("")
+  +'<rect x="169" y="37" width="33" height="11.5" fill="#fff"/>'+logo(179.5,31,13)+'</g>'
+  +'<text x="186" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="'+ink+'" letter-spacing=".2" '+F+'>CHROME</text>'
+  +'<text x="186" y="73.5" text-anchor="middle" font-size="8" font-weight="700" fill="'+ink+'" letter-spacing=".2" '+F+'>WEB STORE</text>'
+  +ys.map(y=>'<rect x="73" y="'+y+'" width="44" height="29" rx="4.5" fill="#fff"/>'
+   +'<rect x="74.5" y="'+(y+1.5)+'" width="41" height="6" rx="2.5" fill="#efeae0"/>'
+   +'<path d="M74.5 '+(y+7.5)+'h41" stroke="'+ink+'" stroke-width="1.5"/>'
+   +'<circle cx="78.5" cy="'+(y+4.5)+'" r="1.2" fill="'+ink+'"/><circle cx="82.5" cy="'+(y+4.5)+'" r="1.2" fill="'+ink+'"/>'
+   +'<rect x="73" y="'+y+'" width="44" height="29" rx="4.5" fill="none" stroke="'+ink+'" stroke-width="3"/>'
+   +'<path d="M95 '+(y+29)+'v4.5M89 '+(y+34)+'h12" stroke="'+ink+'" stroke-width="2.8" stroke-linecap="round"/>').join("")
+  +ys.map((y,k)=>'<g class="k2inst" style="animation-delay:'+(k*0.12)+'s">'+logo(88.5,y+11.5,13)
+   +'<circle cx="117" cy="'+(y+2)+'" r="6.5" fill="#07c799" stroke="'+ink+'" stroke-width="2"/>'
+   +'<path d="M114 '+(y+2)+'l2.1 2.1 3.8-4.2" stroke="'+ink+'" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>').join("")
+  +ys.map(y=>'<g class="k2rule" style="--dx:30px;--dy:'+(y+15-93)+'px">'
+   +'<rect x="39" y="86" width="12" height="14" rx="2" fill="#fff" stroke="'+ink+'" stroke-width="1.8"/>'
+   +'<path d="M42 89.5h6" stroke="'+ink+'" stroke-width="1.6" stroke-linecap="round"/>'
+   +'<circle cx="43.5" cy="93.3" r="1.15" fill="#07c799"/><circle cx="46.5" cy="93.3" r="1.15" fill="#07c799"/><circle cx="43.5" cy="96.5" r="1.15" fill="#07c799"/><circle cx="46.5" cy="96.5" r="1.15" fill="#07c799"/></g>').join("")
+  +ys.map((y,k)=>'<g class="k2req" style="animation-delay:'+(k*0.12)+'s;--dx:'+(166-117)+'px;--dy:'+(46-(y+15))+'px"><circle cx="117" cy="'+(y+15)+'" r="4.5" fill="#fff" stroke="#11ab85" stroke-width="2.2"/><circle cx="117" cy="'+(y+15)+'" r="1.6" fill="#11ab85"/></g>').join("")
+  +ys.map((y,k)=>'<g class="k2logo" style="animation-delay:'+(k*0.12)+'s;--dx:-91px;--dy:'+(y+11.5-31)+'px">'+logo(179.5,31,13)+'</g>').join("")
+  +'</svg>';
+ const p3='<svg viewBox="0 0 220 180" aria-hidden="true">'+badge("3")
+  +'<rect x="14" y="40" width="194" height="128" rx="10" fill="#fff" stroke="'+ink+'" stroke-width="4"/><path d="M14 70h194" stroke="'+ink+'" stroke-width="4"/><rect x="26" y="49" width="110" height="13" rx="6.5" fill="#e7e0d2"/>'+logo(176,45,20)
+  +'<g class="r3pop"><path d="M180 74l6 -6 6 6" fill="#fff" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round"/><rect x="88" y="74" width="112" height="44" rx="8" fill="#fff" stroke="'+ink+'" stroke-width="3"/><circle cx="106" cy="96" r="10" fill="#07c799" stroke="'+ink+'" stroke-width="2.5"/><path d="M101 96l4 4 7-8" stroke="'+ink+'" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="122" y="93" font-size="10.5" font-weight="700" fill="'+ink+'" '+F+'>Fullstory</text><text x="122" y="106" font-size="10.5" font-weight="700" fill="'+ink+'" '+F+'>Workforce</text></g>'
+  +'<g class="r3row"><rect x="24" y="130" width="174" height="26" rx="7" fill="#e3f7f0"/><circle class="r3dot" cx="38" cy="143" r="5" fill="#07c799"/><text x="50" y="147" font-size="10.5" fill="'+ink+'" '+F+'><tspan font-weight="700">Last ping</tspan> · just now</text></g></svg>';
+ let g='';for(let c=0;c<4;c++)for(let r=0;r<3;r++)g+=mon(18+c*46,42+r*42,34,22,c===0?"r4on":"r4c"+c);
+ const p4='<svg viewBox="0 0 220 180" aria-hidden="true">'+badge("4")+g
+  +'</svg>';
+ const cap=[["Download","Get your Setup Guide file from Workforce"],["Pilot","Send it to 1 to 3 test computers"],["Verify","Check that it works on one computer"],["Roll out","Expand to everyone in waves"]];
+ HP=[p1,p2,p3,p4];
+ return '<div class="cardset">'+[p1,p2,p3,p4].map((s,i)=>(S.path?'<a class="pnl" href="#m'+(i+1)+'" aria-label="Step '+(i+1)+', '+cap[i][0]+': '+cap[i][1]+'">':'<div class="pnl" role="group" aria-label="Step '+(i+1)+', '+cap[i][0]+': '+cap[i][1]+'">')+s+'<p>'+cap[i][0]+'<small>'+cap[i][1]+'</small></p>'+(S.path?'</a>':'</div>')).join("")+'</div>';
+}
+
+function overview(){
+ const ck=[["A Workforce login","with admin access, to download the Setup Guide"],["Admin rights","in Group Policy, Intune, your MDM or Google Admin"],["1 to 3 test computers (optional)","if you want to pilot first"],["About 30 minutes","per setup"]];
+ const cta=S.path?resumeBtn():'<a class="cta" href="#path">Choose your setup →</a>';
+ return '<section class="ovtop"><p class="eyebrow">For IT admins · Chrome and Edge</p><h1>Install the Workforce Extension in your company\'s browsers.</h1>'
+  +'<p class="lede">Steps for Group Policy, Intune, your MDM or Google Admin. Answer four questions, then follow one task at a time. For Edge, choose Windows, then Edge. Your progress saves in this browser.</p>'
+  +(S.path?'<div class="resume"><span>In progress: <b>'+esc(passLabel())+'</b></span></div>':'')
+  +'<div class="before"><h2>Before you start</h2><ul>'+ck.map(c=>'<li><span class="bk" aria-hidden="true">✓</span><span><b>'+c[0]+'</b> '+c[1]+'</span></li>').join("")+'</ul></div>'
+  +'<div class="navb ovcta">'+cta+'</div></section>'
+  +'<section class="hero"><h2 class="sr">The four steps</h2>'+hero()+'</section>'
+  +'<section class="wfis"><h2>What Workforce does</h2><p class="para">Fullstory Workforce shows how employees use the web apps they work in, so teams can fix broken workflows, help people faster and spot software nobody uses. It runs as a browser extension and captures only on the sites your company sets up.</p>'
+  +'<p><a class="ext" href="https://www.fullstory.com/workforce" target="_blank" rel="noopener">Learn more about Workforce on fullstory.com ↗</a></p></section>';
+}
+let pick={mgr:null,os:null,tool:null,browser:null,mode:null},lastView=null;
+function pathView(){
+ const o=(k,v,b,sm,c)=>{const lg=LG[v]?'<span class="olg" aria-hidden="true">'+LG[v]+'</span>':'';return '<button class="opt" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(pick[k]===v)+'" style="--c:'+c+'"><span class="ot">'+lg+'<b>'+b+'</b></span>'+(sm?'<small>'+sm+'</small>':'')+'</button>'};
+ let h='<div class="shead">'+IC.route+'<div><h1>Pick your path</h1></div></div><p class="lede">To deploy to another type of browser or another kind of computer, come back here after you finish.</p>';
+ if(S.path)h+='<div class="resume"><span>In progress: <b>'+esc(passLabel())+'</b>. Resume it, or start a different one below.</span>'+resumeBtn()+'</div>';
+ if(S.passes.length)h+='<div class="passes">'+S.passes.map(p=>'<span>✓ '+esc(p)+'</span>').join("")+'</div>';
+ h+='<h3 class="q">How does your company manage its Chromium-based browsers (Chrome, Edge)?</h3><div class="opts">'+o("mgr","comp","Group Policy or an MDM","Your device management tool (for example Intune, Jamf or Kandji) sends settings to your computers.","#0e3c3c")+o("mgr","gad","Google Admin console","Chrome is managed from the cloud, on any kind of computer.","#11ab85")+'</div>';
+ if(pick.mgr==="comp")h+='<h3 class="q">Which kind of computers will you deploy to?</h3><div class="opts">'+o("os","win","Windows","Chrome, Edge, or both.","#0e3c3c")+o("os","mac","Mac","Chrome, through your MDM.","#ffa12f")+'</div><p class="note"><b>Have both Windows and Mac?</b> Each kind of computer gets its own setup. Pick one now, finish it, then come back here for the other.</p>';
+ if(pick.os==="win")h+='<h3 class="q">Which browser are you setting up first?</h3><div class="opts">'+o("browser","chrome","Chrome","","#07c799")+o("browser","edge","Edge","","#135050")+'</div><p class="note"><b>Have both Chrome and Edge?</b> Each browser gets its own setup. Pick one now, finish it, then come back here for the other.</p>';
+ if(pick.os==="win"&&pick.browser)h+='<h3 class="q">Which tool will you use?</h3><div class="opts">'+o("tool","GP","Group Policy","Active Directory.","#0e3c3c")+o("tool","SC","Intune (Microsoft 365) or another tool","Or by hand with PowerShell.","#11ab85")+'</div>';
+ if(pick.os&&pick.os!=="win")h+='<p class="note">'+(pick.os==="mac"?"Mac":"Google Admin")+' deploys Chrome only.</p>';
+ const chosen=pick.os&&(pick.os!=="win"||(pick.tool&&pick.browser));
+ if(chosen)h+='<h3 class="q">How do you want to roll it out?</h3><div class="opts">'+o("mode","pilot","Pilot first (recommended)","Test on 1 to 3 computers, then widen in waves.","#07c799")+o("mode","all","Full deployment","Deploy to everyone now. Faster, but a mistake reaches everyone at once.","#ff6f94")+'</div>';
+ const ready=chosen&&pick.mode;
+ h+='<div class="navb"><a class="cta alt" href="#overview">← Overview</a>'+(ready?'<button class="cta" id="go">Continue →</button>':'')+'</div>';
+ return h;
+}
+function copyHtml(l,t){const i=COPY.push(t)-1;return '<div class="cpl">'+esc(l)+'</div><div class="codeblk"><button class="cpb" data-i="'+i+'">Copy</button><pre><code>'+esc(t)+'</code></pre></div>'}
+function cardHtml(m,c,n,mode){
+ const done=isDone(m,c.id);
+ if(mode==="small")return '<article class="card done" data-m="'+m+'" data-id="'+c.id+'"><div class="cid">✓</div><div class="sum">'+esc(c.t.replace(/`/g,""))+'</div><div class="btns"><button class="no" data-act="undo">Undo</button></div></article>';
+ const inl=c.how&&c.how.length===1&&!c.scr&&!c.copy,hasHow=!inl&&((c.how&&c.how.length)||c.scr||c.copy),tall=c.scr||c.copy||(c.how&&c.how.length>3);
+ return '<article class="card now" tabindex="-1" data-m="'+m+'" data-id="'+c.id+'"><div class="cid">'+n+'</div>'
+  +'<h3 class="hl">'+md(c.t)+'</h3>'
+  +(inl?'<p class="inl">'+md(c.how[0])+'</p>':'')+(c.see?'<p class="see"><b>You should see:</b> '+md(c.see)+'</p>':'')
+  +'<div class="btns">'+(c.choice?c.choice.map(x=>'<button class="ok" data-act="pick" data-v="'+x[0]+'">'+esc(x[1])+'</button>').join(""):'<button class="ok" data-act="ok">Done</button>')+(hasHow?'<button class="no" data-act="how" aria-expanded="false">Show me how</button>':'')+(c.fix?'<button class="no" data-act="fix" aria-expanded="false">It didn\'t work</button>':'')+'</div>'
+  +(c.fix?'<div class="help" hidden><b>What to do</b>'+c.fix.map(f=>'<div class="tr">'+md(f)+'</div>').join("")+'<div class="tr">Still stuck? See the <a href="#reference">reference page</a>.</div></div>':'')
+  
+  +(hasHow?'<div class="howbox" hidden>'+(c.how?'<ol class="subs">'+c.how.map(s=>'<li>'+md(s)+'</li>').join("")+'</ol>':'')+(c.copy?c.copy.map(x=>copyHtml(x[0],x[1])).join(""):'')+(c.scr&&SCREENS[c.scr]?screenHtml(c.scr):'')+(tall&&!c.choice?'<div class="btns endb"><button class="ok" data-act="ok">Done</button><button class="no" data-act="top">↑ Back to top</button></div>':'')+'</div>':'')
+  +'</article>';
+}
+function moveView(m){
+ const mv=MOVES.find(x=>x[0]===m),C=cards(m);
+ const cur=C.findIndex(c=>!isDone(m,c.id));
+ let h='<div class="shead">'+MICON[m]+'<div><div class="n">'+("Step "+mv[1]+" of 4")+'</div><h1>'+esc(mv[2])+'</h1></div></div>';
+ const all=S.mode==="all",LEDE={m1:"The extension needs four settings to know it belongs to your company: your organization ID, a timestamp, a security key and your Workforce address. They come in a Setup Guide file you download from Workforce while signed in, and every later step uses it.",
+  m2:"You do not install the extension yourself. Your management tool sends an install rule and the four settings, and each browser downloads the extension from the Chrome Web Store on its own. "+(all?"Here you send them to the computers you choose.":"Here you send them to 1 to 3 test computers first, so any mistake stays small and easy to fix."),
+  m3:"Prove it works on one computer before you count on it: the browser shows the policy, the Workforce icon sits in the toolbar, and Workforce hears from it. Most problems, like a typo in a setting, show up here.",
+  m4:all?"Use the Workforce Employees page to confirm people are reporting in, instead of checking computers one by one.":"Once the test computers work, widen to everyone in waves, and use the Workforce Employees page to confirm people are reporting in, instead of checking computers one by one."};
+ if(!HP)hero();
+ const art=HP[+mv[1]-1].replace('viewBox="0 0 220 180"','viewBox="0 3 220 175"').replace('aria-hidden="true">','role="img" aria-label="'+esc(LEDE[m].split(".")[0])+'">').replace('>TEST</text>',all?'>TARGET</text>':'>TEST</text>').replace(/<circle cx="20" cy="20" r="14"[^>]*\/><text[^>]*>\d<\/text>/,"");
+ h+='<div class="sintro"><p class="lede">'+esc(LEDE[m])+'</p><div class="sart">'+art+'</div></div>';
+  const dn=C.filter(c=>isDone(m,c.id));
+ if(dn.length&&cur!==-1)h+='<details class="donelist"><summary>✓ '+dn.length+' done</summary>'+dn.map(c=>cardHtml(m,c,0,"small")).join("")+'</details>';
+ if(cur===-1){h+=C.map(c=>cardHtml(m,c,0,"small")).join("")+'<p class="note">All done in this step.</p>'}
+ else h+=cardHtml(m,C[cur],(cur+1)+"/"+C.length,"now");
+ const i=MOVES.findIndex(x=>x[0]===m),prev=i===0?"#path":"#"+MOVES[i-1][0],next=i===3?"#done":"#"+MOVES[i+1][0];
+ const nl=i===3?"Finish this pass ✓":"Next: "+MOVES[i+1][2]+" →";
+ h+='<div class="navb"><a class="cta alt" href="'+prev+'">← Back</a>'+(cur===-1?'<a class="cta" href="'+next+'">'+nl+'</a>':'')+'</div>';
+ return h;
+}
+const TROUBLE=[
+ ["No Workforce icon","The install rule has not arrived. Bring the policy in again, restart the browser completely, and check that ExtensionSettings is listed with Status OK on the policy page. Edge needs the Edge templates and the Edge install line."],
+ ["It says \"Not Activated\"","The four settings are missing or wrong. On Windows run the check script. Copy all four again from the same Setup Guide download."],
+ ["ExtensionSettings shows an error","The install line is damaged. Paste it again with the Copy button."],
+ ["ExtensionSettings is listed before you start","Choose Yes at the extension check. Workforce is added inside your existing policy instead of a second one."],
+ ["Check script: is missing or has the wrong capitalization","A value name is misspelled. Paste the exact name: orgId, timestamp, securityKey, workforceUrl."],
+ ["Check script: does not exist","The Key Path is wrong, or the settings never arrived. Paste the Key Path again."],
+ ["Check script: shortened key","A key was created with part of the extension ID. Delete it and recreate the items with the full Key Path."],
+ ["Check script: empty or has extra spaces","A value was copied with a space or nothing at all. Copy it again from the Setup Guide."],
+ ["Check script: is not REG_SZ","Recreate that item with Value type REG_SZ."],
+ ["Check script: unexpected value","An extra item sits beside the four. Delete it."],
+ ["Works in Chrome, not in Edge","Edge is a separate pass: Edge templates, Edge install line, Edge Key Path or Edge script."],
+ ["Edge: ExtensionSettings is OK but no icon","The computer is probably not joined to your Active Directory domain. Edge force-installs Chrome Web Store extensions only on domain-joined Windows computers. Check with `dsregcmd /status`: DomainJoined must say YES."]];
+function refView(){
+ let h='<div class="shead">'+IC.check+'<div><div class="n">Reference</div><h1>When something fails</h1></div></div>';
+ h+='<div class="scroll"><table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>'+TROUBLE.map(r=>'<tr><td data-l="What you see"><b>'+esc(r[0])+'</b></td><td data-l="What to do">'+esc(r[1])+'</td></tr>').join("")+'</tbody></table></div>';
+ h+='<h2 class="sub">Windows check scripts</h2><p class="para">Run in PowerShell as administrator. Paste the whole block. The last line reads RESULT: PASS or RESULT: FAIL.</p>'+copyHtml("Chrome check script",CHECKS[0]||"")+copyHtml("Edge check script",CHECKS[1]||"");
+ h+='<h2 class="sub">Ask Fullstory: open items</h2><ol>'+["Support contact","Menu path for a script job in SCCM, NinjaOne, Kaseya and PDQ","Mosyle menu path for a custom profile","How to force a check-in in each Mac MDM","Google Admin policy block format","Workforce reads its four settings in Edge (Microsoft has not documented this location)","Edge on Intune-only (Entra-joined) computers","The Intune Edge script works as written","Link to Google Admin browser enrollment steps"].map(p=>'<li>'+esc(p)+'</li>').join("")+'</ol>';
+ h+='<div class="navb">'+(S.path?resumeBtn().replace('class="cta"','class="cta alt"'):'<a class="cta alt" href="#overview">← Overview</a>')+'<button class="cta alt" id="reset">Clear my progress</button></div>';
+ return h;
+}
+function doneView(){
+ const label=passLabel();
+ if(!allDone()){const w=where();return '<div class="donecard"><div class="n">Not finished yet</div><h1>A few tasks are still open.</h1><p class="lede">Finish them so this pass is really done.</p>'+resumeBtn()+'</div>'}
+ if(!S.passes.includes(label)){S.passes.push(label);save()}
+ const other=(S.path==="GP"||S.path==="SC")?(S.browser==="chrome"?"edge":"chrome"):null,otherDone=other&&S.passes.some(q=>q.startsWith(PATHS[S.path]+" · "+(other==="edge"?"Edge":"Chrome")));
+ return '<div class="donecard"><div class="bigcheck"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#07c799"/><path d="M24 41l11 11 21-23" stroke="#0e3c3c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="n">Pass complete</div><h1>'+esc(label)+'</h1><p class="lede">Workforce is rolling out. Watch Workforce &gt; Employees as people start their browsers.</p><div class="passes">'+S.passes.map(p=>'<span>✓ '+esc(p)+'</span>').join("")+'</div>'
+  +'<div class="donebtns">'+(other&&!otherDone?'<button class="cta" id="nextbr">Set up '+(other==="edge"?"Edge":"Chrome")+' next →</button>':'')+'<button class="cta'+(other&&!otherDone?' alt':'')+'" id="again">Another computer type or tool</button><a class="cta alt" href="#reference">Reference</a></div>'
+  +'<p class="muted small">Last pass? Delete every copy of the Setup Guide now.</p></div>';
+}
+function route(){
+ COPY=[];applyMode();
+ let h=location.hash.replace("#","")||"overview",html;
+ if((/^m[1-4]$/.test(h)||h==="done")&&!S.path){h="path";history.replaceState(null,"","#path")}
+ if(h==="overview")html=overview();
+ else if(h==="path"){if(lastView!=="path")pick={mgr:null,os:null,tool:null,browser:null,mode:null};html=pathView()}
+ else if(/^m[1-4]$/.test(h))html=moveView(h);
+ else if(h==="reference")html=refView();
+ else if(h==="done")html=doneView();
+ else{h="overview";html=overview()}
+ lastView=h;V.innerHTML=html;
+ document.getElementById("rail").innerHTML=railHtml(h);chip();{const cold=!S.path;document.getElementById("chip").style.display=cold&&(h==="overview"||h==="path")?"none":"";document.getElementById("startover").style.display=cold&&!Object.keys(S.done||{}).length?"none":"";}
+ const mv=MOVES.find(x=>x[0]===h),lab=mv?"Step "+mv[1]+" of 4 · "+mv[2]:({overview:"Overview",path:"Your path",reference:"Reference",done:"Finish"})[h]||"";
+ document.getElementById("mstepl").textContent=lab;drawProg();document.querySelector("header.top").classList.remove("open");const so=document.getElementById("startover");delete so.dataset.arm;so.textContent="Clear: start over";so.classList.remove("warn");
+ const on=document.querySelector("nav.rail a.on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
+}
+function copyText(t){try{navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>fallback(t))}catch(e){fallback(t)}}
+function fallback(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}toast(ok?"Copied":"Copy failed: select the text and copy it by hand");a.remove()}
+/* ---------- drawn screens ---------- */
+const SW=640,SH=380,INK="#0e3c3c",LN="#d9d2c3",HL="#07c799";
+const tw=(t,s)=>String(t).length*(s||12)*0.56;
+const T=(x,y,t,o)=>{o=o||{};return '<text x="'+x+'" y="'+y+'" font-size="'+(o.s||12)+'" font-weight="'+(o.w||400)+'" fill="'+(o.c||"#1f2937")+'"'+(o.a?' text-anchor="'+o.a+'"':'')+(o.m?' font-family="ui-monospace,Menlo,monospace"':'')+'>'+esc(t)+'</text>'};
+const Rr=(x,y,w,h,o)=>{o=o||{};return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(o.r==null?4:o.r)+'" fill="'+(o.f||"#fff")+'" stroke="'+(o.st||LN)+'" stroke-width="'+(o.sw||1)+'"/>'};
+function winFrame(title,url,dark){
+ let s=Rr(1,1,SW-2,SH-2,{r:10,f:dark?"#0c1a1a":"#fff",st:"#9aa5a5",sw:1.5})+'<path d="M1 11a10 10 0 0 1 10-10h618a10 10 0 0 1 10 10v19H1z" fill="'+(dark?"#1d2b2b":"#eef0f0")+'"/>';
+ s+=[0,1,2].map(i=>'<circle cx="'+(16+i*14)+'" cy="15" r="4.5" fill="'+["#ff6f94","#ffa12f","#07c799"][i]+'"/>').join("")+T(SW/2,19,title,{a:"middle",s:11,c:dark?"#cfe1dd":"#4b5563",w:600});
+ if(url!=null)s+=Rr(60,36,520,22,{r:11,f:"#f4f5f5",st:"#e3e6e6"})+T(76,51,url,{s:11,c:"#374151",m:1})+'<path d="M24 47h14M24 47l5-5M24 47l5 5" stroke="#9aa5a5" stroke-width="2" fill="none"/>';
+ return s;
+}
+function items(list,x,y,w,b){
+ let s="",cx=x;
+ list.forEach(it=>{
+  if(it.same){y-=it.dy||36}else cx=x;
+  const k=it.id||it.t;let h=30;
+  if(it.k==="btn"||it.k==="dark"){const ww=tw(it.t)+30;s+=Rr(cx,y,ww,30,{r:15,f:it.k==="dark"?"#111":INK,st:"none"})+T(cx+ww/2,y+19,it.t,{a:"middle",c:"#fff",w:600});b[k]=[cx,y,ww,30];cx+=ww+12}
+  else if(it.k==="ghost"){const ww=tw(it.t)+30;s+=Rr(cx,y,ww,30,{r:15,st:INK,sw:1.5})+T(cx+ww/2,y+19,it.t,{a:"middle",c:INK,w:600});b[k]=[cx,y,ww,30];cx+=ww+12}
+  else if(it.k==="link"){s+=T(cx,y+19,it.t,{c:"#1a56c4",w:600})+'<path d="M'+cx+' '+(y+22)+'h'+tw(it.t)+'" stroke="#1a56c4"/>';b[k]=[cx-4,y+4,tw(it.t)+8,24];cx+=tw(it.t)+20}
+  else if(it.k==="h"){s+=T(cx,y+20,it.t,{s:17,w:700,c:INK});b[k]=[cx,y,tw(it.t,17),28]}
+  else if(it.k==="input"){const ww=it.w||300;s+=Rr(cx,y,ww,28,{f:"#fff",st:"#9aa5a5"})+T(cx+10,y+18,it.t,{c:it.ph?"#9ca3af":"#111",m:it.m});b[k]=[cx,y,ww,28];cx+=ww+10}
+  else if(it.k==="area"){h=it.h||64;s+=Rr(cx,y,w,h,{f:"#fff",st:"#9aa5a5"});(it.lines||[it.t]).forEach((l,i)=>s+=T(cx+8,y+16+i*14,l,{s:10.5,m:1}));b[k]=[cx,y,w,h]}
+  else if(it.k==="row"){s+=Rr(cx,y,w,28,{f:it.sel?"#e3f7f0":"#fafaf9",st:"#e7e5e4"})+T(cx+10,y+18,it.t,{w:it.b?600:400});if(it.r)s+=T(cx+w-10,y+18,it.r,{a:"end",c:it.rc||"#4b5563",w:600});b[k]=[cx,y,w,28]}
+  else if(it.k==="tabs"){let tx=cx;it.t.forEach((t,i)=>{const ww=tw(t)+24;s+=T(tx+ww/2,y+18,t,{a:"middle",w:i===it.sel?700:400,c:i===it.sel?INK:"#6b7280"});if(i===it.sel)s+='<path d="M'+tx+' '+(y+27)+'h'+ww+'" stroke="'+INK+'" stroke-width="3"/>';b[t]=[tx,y,ww,28];tx+=ww});}
+  else if(it.k==="file"){s+=Rr(cx,y,w,30,{f:"#f3eee3",st:"none"})+'<path d="M'+(cx+12)+' '+(y+7)+'h10l5 5v12h-15z" fill="#fff" stroke="'+INK+'"/>'+T(cx+36,y+19,it.t,{m:1,s:11});b[k]=[cx,y,w,30]}
+  else if(it.k==="x"){s+=T(cx,y+19,it.t,{c:"#b91c1c",w:600})}
+  else{s+=T(cx,y+18,it.t,{c:it.c||"#374151",w:it.w||400,s:it.s||12,m:it.m});b[k]=[cx,y,tw(it.t,it.s||12),26]}
+  y+=(h+8);
+ });
+ return s;
+}
+function menu(m,b){
+ const at=b[m.at]||[300,100,10,10],x=Math.min(at[0]+(m.dx||20),SW-200),y=at[1]+(m.dy==null?at[3]:m.dy),w=m.w||190;
+ let s=Rr(x,y,w,m.items.length*26+8,{f:"#fff",st:"#9aa5a5"})+'<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+w+'" height="'+(m.items.length*26+8)+'" rx="4" fill="rgba(0,0,0,.06)" style="mix-blend-mode:multiply"/>';
+ m.items.forEach((t,i)=>{s+=T(x+14,y+21+i*26,t.replace(/^>/,""),{c:"#111"});if(/^>/.test(t))s+=T(x+w-14,y+21+i*26,"›",{a:"end"});b[t.replace(/^>/,"")]=[x+4,y+5+i*26,w-8,24]});
+ return s;
+}
+function web(o){
+ const b={};let s=winFrame(o.win||"Browser",o.url);let top=64;
+ if(o.bar){s+='<rect x="2" y="'+top+'" width="'+(SW-4)+'" height="34" fill="'+(o.barc||INK)+'"/>'+T(18,top+22,o.bar,{c:"#fff",w:700});b[o.bar]=[10,top+4,tw(o.bar)+16,26];(o.barR||[]).forEach((t,i)=>{const x=SW-20-i*90;s+=T(x,top+22,t,{a:"end",c:"#fff"});b[t]=[x-tw(t)-6,top+4,tw(t)+12,26]});top+=34}
+ let cx=24;
+ if(o.nav){s+='<rect x="2" y="'+top+'" width="160" height="'+(SH-top-2)+'" fill="#f6f7f7"/>';o.nav.forEach((t,i)=>{const lv=/^ +/.exec(t),l=lv?lv[0].length:0,tt=t.trim();if(tt===o.navSel)s+=Rr(8,top+10+i*28,148,24,{f:"#e3f7f0",st:"none"});s+=T(18+l*8,top+27+i*28,tt,{w:tt===o.navSel?700:400,c:tt===o.navSel?INK:"#374151"});b[tt]=[8,top+10+i*28,148,24]});cx=180}
+ s+=items(o.items||[],cx,top+14,SW-cx-24,b);
+ if(o.modal){const m=o.modal,mx=m.x||110,my=top+14,mw=m.w||420,mh=SH-my-16;s+='<rect x="2" y="'+top+'" width="'+(SW-4)+'" height="'+(SH-top-2)+'" fill="rgba(14,60,60,.35)"/>'+Rr(mx,my,mw,mh,{r:10,st:"none"})+T(mx+20,my+30,m.title,{s:15,w:700,c:INK});s+=items(m.items,mx+20,my+44,mw-40,b)}
+ if(o.side){const m=o.side,mx=SW-(m.w||300);s+='<rect x="'+mx+'" y="'+top+'" width="'+(m.w||300)+'" height="'+(SH-top-2)+'" fill="#fff" stroke="'+LN+'"/>'+T(mx+16,top+28,m.title,{s:14,w:700,c:INK});s+=items(m.items,mx+16,top+42,(m.w||300)-32,b)}
+ if(o.menu)s+=menu(o.menu,b);
+ if(o.dl){s+='<rect x="2" y="'+(SH-40)+'" width="'+(SW-4)+'" height="38" fill="#eef0f0"/>'+Rr(16,SH-34,330,26,{f:"#fff"})+T(28,SH-17,o.dl,{m:1,s:10.5});b.dl=[16,SH-34,330,26]}
+ return {s,b};
+}
+function mmc(o){
+ const b={};let s=winFrame(o.title);s+=T(14,46,"File    Action    View    Help",{s:11,c:"#4b5563"})+'<path d="M2 56h636" stroke="'+LN+'"/>';
+ s+='<rect x="2" y="57" width="270" height="321" fill="#fbfbfa"/><path d="M272 57v321" stroke="'+LN+'"/>';
+ o.tree.forEach((n,i)=>{const t=n.t||n,l=n.l||0,y=78+i*22;if(t===o.sel)s+=Rr(8+l*14,y-15,tw(t,11.5)+30,20,{f:"#cde8f6",st:"none",r:2});s+=T(12+l*14,y,(n.o===false?"›":n.o?"⌄":" "),{c:"#6b7280"})+'<rect x="'+(24+l*14)+'" y="'+(y-10)+'" width="11" height="9" rx="1" fill="'+(n.i||"#f0c36d")+'"/>'+T(40+l*14,y,t,{s:11.5});b[t]=[8+l*14,y-15,tw(t,11.5)+34,20]});
+ const CX=o.cx||[284,454];if(o.cols)s+='<rect x="273" y="57" width="364" height="22" fill="#f3f4f4"/>'+o.cols.map((c,i)=>T(CX[i],72,c,{s:11,w:600,c:"#4b5563"})).join("");
+ (o.pane||[]).forEach((r,i)=>{const y=(o.cols?100:84)+i*24,cells=Array.isArray(r)?r:[r];if(cells[0]===o.psel)s+=Rr(276,y-16,358,22,{f:"#cde8f6",st:"none",r:2});cells.forEach((c,j)=>s+=T(CX[j],y,c,{s:11.5,w:j===0&&o.pbold?600:400}));b[cells[0]]=[276,y-16,358,22]});
+ if(o.menu)s+=menu(o.menu,b);
+ return {s,b};
+}
+function dlg(o,base){
+ const r=base||{s:"",b:{}},b=r.b;let s=r.s;const x=o.x||80,y=o.y||26,w=o.w||480,h=o.h||330;
+ s+='<rect x="0" y="0" width="'+SW+'" height="'+SH+'" fill="rgba(0,0,0,.18)" rx="10"/>'+Rr(x,y,w,h,{r:6,st:"#6b7280"})+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="26" rx="6" fill="#eef0f0"/>'+T(x+12,y+17,o.title,{s:11.5,w:600});
+ let yy=y+44;
+ o.f.forEach(f=>{
+  if(f.k==="list"){s+=T(x+16,yy+8,f.l,{s:11,w:600});s+=Rr(x+16,yy+14,w-32,f.rows.length*24+10,{st:"#6b7280"});f.rows.forEach((r,i)=>{const ry=yy+19+i*24;if(r===f.sel)s+=Rr(x+20,ry,w-40,22,{f:"#cde8f6",st:"none",r:2});s+=T(x+28,ry+15,r,{s:11.5});b[r]=[x+20,ry,w-40,22]});yy+=f.rows.length*24+34}
+  else if(f.k==="radio"){f.o.forEach((op,i)=>{const cy=yy+i*22;s+='<circle cx="'+(x+22)+'" cy="'+(cy+4)+'" r="6" fill="#fff" stroke="#6b7280"/>'+(op===f.v?'<circle cx="'+(x+22)+'" cy="'+(cy+4)+'" r="3.2" fill="'+INK+'"/>':'')+T(x+34,cy+8,op,{s:11.5});b[op]=[x+12,cy-6,tw(op,11.5)+32,20]});yy+=f.o.length*22+6}
+  else if(f.k==="area"){s+=T(x+16,yy+8,f.l,{s:11,w:600});s+=Rr(x+16,yy+14,w-32,f.h||70,{st:"#6b7280"});(f.lines||[]).forEach((l,i)=>s+=T(x+24,yy+30+i*13,l,{s:10,m:1}));b[f.l]=[x+16,yy+14,w-32,f.h||70];yy+=(f.h||70)+24}
+  else{s+=T(x+16,yy+12,f.l,{s:11.5});s+=Rr(x+150,yy-2,w-166,22,{st:"#6b7280"})+T(x+158,yy+13,f.v,{s:11,m:f.m})+(f.k==="sel"?T(x+w-26,yy+13,"▾",{s:11}):"");b[f.l]=[x+150,yy-2,w-166,22];yy+=30}
+ });
+ ["OK","Cancel"].forEach((t,i)=>{const bx=x+w-170+i*82;s+=Rr(bx,y+h-38,72,24,{st:i?"#6b7280":INK,sw:i?1:2})+T(bx+36,y+h-22,t,{a:"middle",s:11.5});b[t]=[bx,y+h-38,72,24]});
+ return {s,b};
+}
+function term(o){
+ const b={};let s=winFrame(o.title,null,true);
+ o.lines.forEach((l,i)=>{const c=/^RESULT: PASS/.test(l)?"#07c799":/^(PS|\$|%)/.test(l)?"#ffd27a":"#d8e6e3";s+=T(18,52+i*17,l,{m:1,s:11,c,w:/^RESULT/.test(l)?700:400});b["L"+i]=[12,38+i*17,600,18]});
+ return {s,b};
+}
+function macset(o){
+ const b={};let s=winFrame(o.title||"System Settings");s+='<rect x="2" y="30" width="170" height="348" fill="#f2f2f1"/>';
+ o.side.forEach((t,i)=>{const sel=t===o.sel;if(sel)s+=Rr(8,40+i*26,158,22,{f:"#1a73e8",st:"none"});s+=T(20,55+i*26,t,{s:11.5,c:sel?"#fff":"#1f2937"});b[t]=[8,40+i*26,158,22]});
+ s+=T(190,60,o.h,{s:16,w:700});s+=items(o.items,190,76,430,b);
+ return {s,b};
+}
+function popup(o){
+ const b={};let s=winFrame(o.win||"Chrome",o.url||"");
+ s+='<rect x="'+(SW-34)+'" y="38" width="20" height="18" rx="4" fill="'+HL+'" stroke="'+INK+'"/>';b.icon=[SW-38,34,28,26];
+ if(o.open){const x=SW-260,y=66;s+=Rr(x,y,244,o.bad?110:200,{r:10,st:"#9aa5a5"})+T(x+16,y+28,"Fullstory Workforce",{s:14,w:700,c:INK});
+  if(o.bad)s+=T(x+16,y+60,"Not Activated",{c:"#b91c1c",w:700});
+  else{s+=T(x+16,y+52,"Signed in as: name@yourcompany.com",{s:10.5,c:"#4b5563"});["App one","App two","App three"].forEach((t,i)=>s+=Rr(x+16,y+66+i*36,212,28,{f:"#f6f7f7",st:"none"})+T(x+28,y+84+i*36,t,{s:11.5}))}
+  b.pop=[x,y,244,o.bad?110:200]}
+ for(let i=0;i<5;i++)s+=Rr(30,90+i*48,o.open?330:580,30,{f:"#f6f7f7",st:"none"});
+ return {s,b};
+}
+function cpolicy(o){
+ const br=o.edge?"edge":"chrome";const b={};let s=winFrame(o.edge?"Edge":"Chrome",br+"://policy");
+ s+=T(24,92,"Policies",{s:18,w:700})+Rr(470,74,140,28,{r:14,f:INK,st:"none"})+T(540,92,"Reload policies",{a:"middle",c:"#fff",w:600,s:11.5});b["Reload policies"]=[470,74,140,28];
+ s+=Rr(24,112,300,26,{st:"#9aa5a5"})+T(34,129,o.q||"Search policies",{s:11,c:o.q?"#111":"#9ca3af",m:!!o.q});b.search=[24,112,300,26];
+ let y=160;(o.rows||[]).forEach(r=>{if(r.h){s+=T(24,y+4,r.h,{w:700,s:12.5,c:INK});y+=22;return}s+=Rr(24,y-14,592,26,{f:"#fafaf9",st:"#e7e5e4"})+T(34,y+3,r[0],{w:600,s:11.5})+T(260,y+3,r[1],{s:11,m:1})+T(606,y+3,r[2],{a:"end",s:11,w:700,c:r[2]==="OK"?"#11ab85":"#6b7280"});b[r[0]]=[24,y-14,592,26];y+=32});
+ if(o.empty)s+=T(320,200,o.empty,{a:"middle",c:"#6b7280"});
+ return {s,b};
+}
+
+function wfEmp(o){
+ const b={};let s=winFrame("Workforce","app.fullstory.com");
+ s+='<rect x="2" y="64" width="636" height="314" fill="#f4f5f5"/>'+'<rect x="14" y="76" width="16" height="16" rx="4" fill="#0e3c3c"/>'+T(36,89,"Your Company ⌄",{s:11.5,w:600});b.org=[10,72,130,24];
+ let tx=200;s+=Rr(190,72,250,26,{r:8,f:"#fff",st:"#e3e6e6"});["Apps","Discover","Employees","Workflows"].forEach(t=>{const w=tw(t,11)+20;if(t==="Employees")s+=Rr(tx-2,74,w+4,22,{r:6,f:"#f1f2f2",st:"#9aa5a5"});s+=T(tx+w/2,89,t,{a:"middle",s:11,w:t==="Employees"?600:400});b[t]=[tx-2,74,w+4,22];tx+=w+4});
+ s+=T(560,89,"Last Month ⌄",{s:10.5});
+ s+=T(40,124,"1–50 of "+(o.n||"24")+" employees",{s:10.5,w:600});b.count=[34,112,150,18];
+ ["Search","Filter","Export"].forEach((t,i)=>{const x=450+i*62;s+=T(x,124,t,{s:10.5,c:"#4b5563"});b[t]=[x-6,111,tw(t,10.5)+12,18]});
+ s+=Rr(30,136,580,236,{r:8});const cols=[["EMPLOYEE",46],["STATUS",226],["VERSION",296],["LAST PING",376],["LAST CAPTURE",490]];
+ cols.forEach(c=>s+=T(c[1],156,c[0],{s:8.5,c:"#6b7280",w:600}));b.ping=[370,144,70,18];
+ (o.rows||[["Alex Rivera","--","a few seconds ago","4 minutes ago"],["Sam Patel","--","a few seconds ago","11 minutes ago"],["Jordan Lee","--","2 minutes ago","1 hour ago"],["Casey Morgan","Activated","a few seconds ago","22 minutes ago"]]).forEach((r,i)=>{const y=168+i*48;s+='<path d="M34 '+(y-4)+'h572" stroke="#ececec"/>'+T(46,y+14,r[0],{s:10.5,w:600})+T(46,y+27,r[0].toLowerCase().replace(" ",".")+"@yourcompany.com",{s:8.5,c:"#6b7280"})+T(226,y+18,r[1],{s:10})+T(296,y+18,"2026.10.7",{s:10})+T(376,y+18,r[2],{s:10})+T(490,y+18,r[3],{s:10});b["r"+i]=[36,y,568,40]});
+ return {s,b};
+}
+const isE=()=>S.browser==="edge",BR=()=>isE()?"Microsoft Edge":"Google Chrome",KP=()=>"SOFTWARE\\Policies\\"+(isE()?"Microsoft\\Edge":"Google\\Chrome")+"\\3rdparty\\…\\policy\\v1";
+const WF={win:"Workforce",url:"app.fullstory.com",bar:"Your Company ▾",barR:["Help"]};
+const SET=sel=>Object.assign({},WF,{nav:["General","Extension","Policy","Feedback"],navSel:sel});
+const GPMC_TREE=(extra)=>[{t:"Group Policy Management",o:1},{t:"Forest: yourdomain.com",l:1,o:1},{t:"Domains",l:2,o:1},{t:"yourdomain.com",l:3,o:1,i:"#7fb2e5"},{t:"Workforce Test",l:4,o:extra?1:false,i:"#c9b98f"}].concat(extra||[]).concat([{t:"Group Policy Objects",l:4,o:false}]);
+const GPME=(path,sel)=>{const t=[{t:"Workforce [DC] Policy",o:1},{t:"Computer Configuration",l:1,o:1,i:"#7fb2e5"}];
+ if(path==="reg")return t.concat([{t:"Policies",l:2,o:false},{t:"Preferences",l:2,o:1},{t:"Windows Settings",l:3,o:1},{t:"Registry",l:4,i:"#9fd3c4"},{t:"User Configuration",l:1,o:false,i:"#7fb2e5"}]);
+ return t.concat([{t:"Policies",l:2,o:1},{t:"Administrative Templates",l:3,o:1},isE()?{t:"Microsoft Edge",l:4,o:1}:{t:"Google",l:4,o:1},isE()?{t:"Extensions",l:5}:{t:"Google Chrome",l:5,o:1}].concat(isE()?[]:[{t:"Extensions",l:6}]))};
+const INSTALL_LINES=()=>['{"nogljdbkojcjpfmbefjddedljhnckonp":{"installation_mode":','"force_installed","'+(isE()?'toolbar_state":"force_shown"':'toolbar_pin":"force_pinned"')+',','"update_url":"https://clients2.google.com/service/update2/crx"}}'];
+const INTUNE=(sel,extra)=>Object.assign({win:"Microsoft Intune admin center",url:"intune.microsoft.com",bar:"Microsoft Intune admin center",barc:"#1f2a44",nav:["Home","Dashboard","Devices","Apps","Endpoint security","Users","Groups"],navSel:sel},extra);
+const GADM=(extra)=>Object.assign({win:"Google Admin",url:"admin.google.com",bar:"Admin",barc:"#1a56c4",nav:["Home","Directory","Devices","  Chrome","    Apps & extensions","Apps","Security"]},extra);
+const SCREENS={
+ "2.7":()=>[{f:()=>cpolicy({edge:isE(),q:"ExtensionSettings",empty:"No policies match your search."}),hit:"search",c:"Search for ExtensionSettings. Nothing listed means the condition is met."}],
+ "2.9":()=>[{f:()=>web(Object.assign({},WF,{items:[{k:"h",t:"Workforce"},{k:"row",t:"…"}]})),hit:"Your Company ▾",c:"Click your company's name at the top left."},
+  {f:()=>web(Object.assign({},WF,{items:[{k:"h",t:"Workforce"}],menu:{at:"Your Company ▾",dx:0,items:["Settings","Sign out"]}})),hit:"Settings",c:"Click Settings."},
+  {f:()=>web(SET("General")),hit:"Extension",c:"The left menu reads General, Extension, Policy, Feedback."}],
+ "2.10":()=>[{f:()=>web(SET("General")),hit:"Policy",c:"Click Policy."},{f:()=>web(Object.assign(SET("Policy"),{items:[{k:"h",t:"Policy based Chrome Extension Deployment"}]})),hit:"Policy based Chrome Extension Deployment",c:"The page title confirms you are in the right place."}],
+ "2.11":()=>{const mac=S.path==="MAC",n=mac?"macOS Setup Guide":"Windows Setup Guide";return[
+  {f:()=>web(Object.assign(SET("Policy"),{items:[{k:"h",t:"Policy based Chrome Extension Deployment"},{k:"text",t:"Download the setup guide for your platform."},{k:"ghost",t:"Windows Setup Guide"},{k:"ghost",t:"macOS Setup Guide",same:1}]})),hit:n,c:"Click "+n+", once only."},
+  {f:()=>web(Object.assign(SET("Policy"),{items:[{k:"h",t:"Policy based Chrome Extension Deployment"}],dl:"extension-"+(mac?"macos":"windows")+"-secret-<org ID>.md"})),hit:"dl",c:"One file lands in Downloads. Write down the date."}]},
+ "2.13":()=>[{f:()=>web({win:"Chrome Enterprise",url:"chromeenterprise.google/download",items:[{k:"h",t:"Download Chrome for your business"},{k:"btn",t:"Download Chrome"}]}),hit:"Download Chrome",c:"Click Download Chrome."},
+  {f:()=>web({win:"Chrome Enterprise",url:"chromeenterprise.google/download",modal:{title:"Download Chrome",items:[{k:"tabs",t:["Installer","Bundle","Management"],sel:0}]}}),hit:"Management",c:"In the window, click the Management tab."},
+  {f:()=>web({win:"Chrome Enterprise",url:"chromeenterprise.google/download",modal:{title:"Download Chrome",items:[{k:"tabs",t:["Installer","Bundle","Management"],sel:2},{k:"text",t:"Policy templates",w:700},{k:"input",t:"Chrome ADM/ADMX templates ▾",id:"tpl",w:260}]}}),hit:"tpl",c:"Under Policy templates, choose Chrome ADM/ADMX templates."},
+  {f:()=>web({win:"Chrome Enterprise",url:"chromeenterprise.google/download",modal:{title:"Download Chrome",items:[{k:"tabs",t:["Installer","Bundle","Management"],sel:2},{k:"input",t:"Chrome ADM/ADMX templates ▾",id:"tpl",w:260},{k:"btn",t:"Accept and download"}]}}),hit:"Accept and download",c:"Click Accept and download."},
+  {f:()=>web({win:"Downloads",url:null,items:[{k:"file",t:"policy_templates.zip"},{k:"text",t:"Extract it. Open windows\\admx:",w:600},{k:"file",t:"chrome.admx    google.admx    en-US\\"}]}),hit:"chrome.admx    google.admx    en-US\\",c:"Extract it. windows\\admx holds chrome.admx and google.admx."}],
+ "2.14":()=>[{f:()=>web({win:"Microsoft Edge for Business",url:"microsoft.com/en-us/edge/business/download",items:[{k:"h",t:"Windows 64-bit"},{k:"dark",t:"Download"},{k:"x",t:"✕ Not this button: it installs the browser",same:1,dy:0},{k:"link",t:"Download Windows 64-bit Policy"}]}),hit:"Download Windows 64-bit Policy",c:"Click the blue link, not the black Download button."},
+  {f:()=>web({win:"Downloads",url:null,items:[{k:"file",t:"MicrosoftEdgePolicyTemplates.cab"},{k:"file",t:"  └ MicrosoftEdgePolicyTemplates.zip"},{k:"file",t:"      └ windows\\admx\\msedge.admx"}]}),hit:"      └ windows\\admx\\msedge.admx",c:"Open the .cab, then the .zip inside. msedge.admx is in windows\\admx."}],
+ "3-1A.2":()=>[{f:()=>mmc({title:"Group Policy Management",tree:GPMC_TREE(),sel:"Group Policy Objects",menu:{at:"Group Policy Objects",items:["New","Backup Up All…","Refresh"]}}),hit:"New",c:"Right-click Group Policy Objects, click New."},
+  {f:()=>dlg({title:"New GPO",h:150,y:90,f:[{l:"Name:",v:"Workforce"}]},mmc({title:"Group Policy Management",tree:GPMC_TREE(),sel:"Group Policy Objects"})),hit:"OK",c:"Name it Workforce. Click OK."},
+  {f:()=>mmc({title:"Group Policy Management",tree:GPMC_TREE().slice(0,-1).concat([{t:"Group Policy Objects",l:4,o:1},{t:"Workforce",l:5,i:"#9fd3c4"}]),sel:"Workforce"}),hit:"Workforce",c:"Workforce appears under Group Policy Objects."}],
+ "3-1A.3":()=>[{f:()=>mmc({title:"Group Policy Management",tree:GPMC_TREE(),sel:"Workforce Test",menu:{at:"Workforce Test",items:["Create a GPO in this domain…","Link an Existing GPO…","Block Inheritance"],w:230}}),hit:"Link an Existing GPO…",c:"Right-click your test OU. Click Link an Existing GPO."},
+  {f:()=>dlg({title:"Select GPO",f:[{l:"Group Policy objects:",k:"list",rows:["Default Domain Policy","Workforce"],sel:"Workforce"}]},mmc({title:"Group Policy Management",tree:GPMC_TREE(),sel:"Workforce Test"})),hit:"Workforce",c:"Select Workforce. Click OK."},
+  {f:()=>mmc({title:"Group Policy Management",tree:GPMC_TREE([{t:"Workforce",l:5,i:"#9fd3c4"}]),sel:"Workforce Test",cols:["GPO","Link Enabled"],pane:[["Workforce","Yes"]]}),hit:"Workforce",c:"Workforce shows Link Enabled: Yes."}],
+ "3-1A.4":()=>[{f:()=>mmc({title:"Group Policy Management",tree:GPMC_TREE([{t:"Workforce",l:5,i:"#9fd3c4"}]),sel:"Workforce",menu:{at:"Workforce",items:["Edit…","Enforced","Link Enabled"]}}),hit:"Edit…",c:"Right-click Workforce, click Edit."},
+  {f:()=>mmc({title:"Group Policy Management Editor",tree:GPME(),sel:"Extensions",cols:["Setting","State"],cx:[284,548],pane:[["Configure extension management settings","Not configured"],["Configure the list of force-installed…","Not configured"]],pbold:1}),hit:"Configure extension management settings",c:"Open Computer Configuration > Policies > Administrative Templates > "+(isE()?"Microsoft Edge":"Google > Google Chrome")+" > Extensions."}],
+ "3-1A.5":()=>[{f:()=>dlg({title:"Configure extension management settings",f:[{k:"radio",o:["Not Configured","Enabled","Disabled"],v:"Enabled"},{l:"Configure extension management settings",k:"area",h:80,lines:INSTALL_LINES()}]}),hit:"Configure extension management settings",c:"Select Enabled. Paste the "+(isE()?"Edge":"Chrome")+" install line. Click OK."}],
+ "4-1A.1":()=>[{f:()=>mmc({title:"Group Policy Management Editor",tree:GPME("reg"),sel:"Registry",menu:{at:"Registry",items:[">New","View"],w:150}}),hit:"New",c:"Go to Computer Configuration > Preferences > Windows Settings > Registry. Right-click Registry, then New."},
+  {f:()=>mmc({title:"Group Policy Management Editor",tree:GPME("reg"),sel:"Registry",menu:{at:"Registry",items:["Registry Item","Collection Item","Registry Wizard"],w:170,dx:150}}),hit:"Registry Item",c:"Click Registry Item."}],
+ "4-1A.2":()=>[{f:()=>dlg({title:"New Registry Properties",x:50,w:540,y:20,h:340,f:[{l:"Action:",v:"Replace",k:"sel"},{l:"Hive:",v:"HKEY_LOCAL_MACHINE",k:"sel"},{l:"Key Path:",v:KP(),m:1},{l:"Value name:",v:"orgId",m:1},{l:"Value type:",v:"REG_SZ",k:"sel"},{l:"Value data:",v:"(copy from your source table)"}]}),hit:"Value name:",c:"Fill every field from the table above. Value name exactly: orgId. Click OK."},
+  {f:()=>mmc({title:"Group Policy Management Editor",tree:GPME("reg"),sel:"Registry",cols:["Name","Action"],pane:[["orgId","Replace"],["timestamp","Replace"],["securityKey","Replace"],["workforceUrl","Replace"]]}),hit:"securityKey",c:"After all four rows: exactly four items, spelled exactly like this."}],
+ "3-1B.1":()=>[{f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Devices | Configuration"},{k:"btn",t:"+ Create"}],menu:{at:"+ Create",dx:0,items:["New Policy","Import Policy"]}})),hit:"New Policy",c:"Devices > Configuration > Create > New policy."},
+  {f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Devices | Configuration"}],side:{title:"Create a profile",items:[{k:"text",t:"Platform",w:600},{k:"input",t:"Windows 10 and later ▾",w:260},{k:"text",t:"Profile type",w:600},{k:"input",t:"Settings catalog ▾",w:260,id:"pt"},{k:"btn",t:"Create"}]}})),hit:"Create",c:"Windows 10 and later, Settings catalog, Create."}],
+ "3-1B.2":()=>[{f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Configuration settings"},{k:"link",t:"+ Add settings"}]})),hit:"+ Add settings",c:"Click Add settings."},
+  {f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Configuration settings"}],side:{w:380,title:"Settings picker",items:[{k:"input",t:"Configure extension management settings",w:340,m:0},{k:"row",t:BR()+" > Extensions",sel:1,id:"cat"},{k:"row",t:"☑ Configure extension management settings",id:"set"}]}})),hit:"set",c:"Search, select it under "+BR()+" > Extensions, close the picker."}],
+ "3-1B.3":()=>[{f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Configuration settings"},{k:"row",t:"Configure extension management settings",r:"Enabled",rc:"#11ab85",id:"en"},{k:"area",h:60,lines:INSTALL_LINES()}]})),hit:"en",c:"Set it to Enabled and paste the "+(isE()?"Edge":"Chrome")+" install line."}],
+ "4-1B.1":()=>[{f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Scripts and remediations"},{k:"tabs",t:["Remediations","Platform scripts"],sel:1},{k:"btn",t:"+ Add"}],menu:{at:"+ Add",dx:0,items:["Windows 10 and later","macOS"]}})),hit:"Windows 10 and later",c:"Platform scripts > Add > Windows 10 and later."},
+  {f:()=>web(INTUNE("Devices",{items:[{k:"h",t:"Add PowerShell script"},{k:"text",t:"Name",w:600},{k:"input",t:"Workforce Settings - "+(isE()?"Edge":"Chrome"),w:300},{k:"text",t:"Script location",w:600},{k:"input",t:"workforce-"+(isE()?"edge":"chrome")+".ps1   📁",w:300,id:"up",m:1}]})),hit:"up",c:"Name it and upload the script file."}],
+ "3-2.1":()=>[{f:()=>web({win:"Jamf Pro",url:"yourcompany.jamfcloud.com",bar:"Jamf Pro",barc:"#1f2937",nav:["Computers","  Inventory","  Configuration Profiles","  Policies","Devices","Users"],navSel:"Configuration Profiles",items:[{k:"h",t:"Configuration Profiles"},{k:"ghost",t:"Upload"},{k:"btn",t:"+ New",same:1}]}),hit:"Upload",c:"Jamf Pro shown: Computers > Configuration Profiles > Upload (not New)."},
+  {f:()=>web({win:"Jamf Pro",url:"yourcompany.jamfcloud.com",bar:"Jamf Pro",barc:"#1f2937",nav:["Computers","  Inventory","  Configuration Profiles","  Policies","Devices","Users"],navSel:"Configuration Profiles",items:[{k:"h",t:"Fullstory Workforce Chrome Configuration"},{k:"tabs",t:["Options","Scope"],sel:1},{k:"text",t:"Target computers",w:600},{k:"input",t:"Workforce Test (static group)",w:300,id:"sc"},{k:"btn",t:"Save"}]}),hit:"sc",c:"Set Scope to your test group, install automatically, and save."}],
+ "3-3.2":()=>[{f:()=>web(GADM({navSel:"Apps & extensions",items:[{k:"h",t:"Apps & extensions"},{k:"tabs",t:["Users & browsers","Managed browsers"],sel:0}]})),hit:"Apps & extensions",c:"Devices > Chrome > Apps & extensions."}],
+ "3-3.5":()=>[{f:()=>web(GADM({navSel:"Apps & extensions",items:[{k:"h",t:"Apps & extensions"},{k:"btn",t:"+"}],menu:{at:"+",dx:0,items:["Add Chrome app or extension by ID","Add from Chrome Web Store"],w:270}})),hit:"Add Chrome app or extension by ID",c:"Click +, then Add Chrome app or extension by ID."},
+  {f:()=>web(GADM({navSel:"Apps & extensions",items:[{k:"h",t:"Apps & extensions"}],modal:{title:"Add by ID",x:180,w:420,items:[{k:"input",t:"nogljdbkojcjpfmbefjddedljhnckonp",w:370,m:1},{k:"input",t:"From the Chrome Web Store ▾",w:250},{k:"btn",t:"Save"}]}})),hit:"Save",c:"Paste the ID, choose From the Chrome Web Store, Save."}],
+ "3-3.6":()=>[{f:()=>web(GADM({navSel:"Apps & extensions",items:[{k:"h",t:"Apps & extensions"},{k:"row",t:"Fullstory Workforce",sel:1,id:"wf"}],side:{title:"Fullstory Workforce",w:300,items:[{k:"text",t:"Installation policy",w:600},{k:"input",t:"Force install + pin to browser toolbar ▾",w:268,id:"ip"}]}})),hit:"ip",c:"Installation policy: Force install + pin to browser toolbar."}],
+ "5-1.2":()=>[{f:()=>term({title:"Administrator: Windows PowerShell",lines:["PS C:\\> (paste the "+(isE()?"Edge":"Chrome")+" check script, press Enter)","orgId: o-XXXXXX-na1","timestamp: 1765000000","securityKey: length 128, first 4 'Ab12', last 4 'Yz90'","workforceUrl: https://app.fullstory.com","RESULT: PASS"]}),hit:"L5",c:"The last line must read RESULT: PASS. Sample values shown."}],
+ "5-1.5":()=>[{f:()=>cpolicy({edge:isE()}),hit:"Reload policies",c:"Go to "+(isE()?"edge":"chrome")+"://policy. Click Reload policies."},
+  {f:()=>cpolicy({edge:isE(),rows:[{h:BR()+" policies"},["ExtensionSettings",'{"noglj…konp":{…}}',"OK"],{h:"nogljdbkojcjpfmbefjddedljhnckonp"},["v1","orgId, timestamp, securityKey…","OK"]]}),hit:"v1",c:"ExtensionSettings is OK, and the extension section lists v1."}],
+ "5-1.6":()=>[{f:()=>popup({}),hit:"icon",c:"Click the Workforce icon in the toolbar."},{f:()=>popup({open:1}),hit:"pop",c:"It shows Fullstory Workforce, not Not Activated. Sample content shown."}],
+ "5-2.1":()=>[{f:()=>macset({side:["Wi-Fi","Bluetooth","General","Appearance","Privacy & Security"],sel:"General",h:"Device Management",items:[{k:"row",t:"Workforce - Chrome",r:"Verified",rc:"#11ab85",id:"p"}]}),hit:"p",c:"General > Device Management lists the Workforce profile."}],
+ "wf-emp":()=>[{f:()=>wfEmp({}),hit:"Employees",c:"In Workforce, click Employees."},{f:()=>wfEmp({}),hit:"ping",c:"Each person shows a recent Last ping. Sample names shown."},{f:()=>wfEmp({}),hit:"Export",c:"Click Export to compare the list with your group."}],
+ "wf-search":()=>[{f:()=>wfEmp({}),hit:"Search",c:"Search for the test user's name or email."},{f:()=>wfEmp({n:"1",rows:[["Alex Rivera","--","a few seconds ago","2 minutes ago"]]}),hit:"r0",c:"They appear, with Last ping a few seconds or minutes ago."}],
+ "5-2.2":()=>[{f:()=>term({title:"Terminal",lines:['% sudo defaults read "/Library/Managed Preferences/com.google.Chrome" Ext…','{ nogljdbkojcjpfmbefjddedljhnckonp = { installation_mode =','    force_installed; … }; }','% sudo defaults read "…/com.google.Chrome.extensions.noglj…konp"','{ v1 = { Value = { orgId = …; securityKey = …;','    timestamp = …; workforceUrl = …; }; }; }']}),hit:"L4",c:"First: force_installed. Second: v1 with all four values."}]
+};
+["3-1A.8","3-1A.9","4-1A.4","4-1A.5","4-1A.6","3-1B.6","3-1B.7","4-1B.3","5-1.11","5-1.12","5-1.8","5-2.6","5-3.3","4-1A.3"].forEach((k,i)=>SCREENS[k]=SCREENS[["3-1A.4","3-1A.5","4-1A.1","4-1A.2","4-1A.2","3-1B.2","3-1B.3","4-1B.1","5-1.5","5-1.6","5-1.2","5-1.6","5-1.6","4-1A.2"][i]]);
+SCREENS["5-2.5"]=SCREENS["5-1.5"];SCREENS["3-1B.5"]=SCREENS["3-1B.1"];SCREENS["5-3.1"]=SCREENS["5-1.5"];
+function scrFrame(fr,prev){
+ const r=fr.f(),bx=r.b[fr.hit]||[SW/2,SH/2,10,10],tx=bx[0]+bx[2]-10,ty=bx[1]+bx[3]-6,p=prev||[SW/2,SH-30];
+ return '<svg viewBox="0 0 '+SW+' '+SH+'" font-family="Poppins,Segoe UI,system-ui,sans-serif" role="img" aria-label="'+esc(fr.c)+'">'+r.s
+  +'<rect class="hlb" x="'+(bx[0]-4)+'" y="'+(bx[1]-4)+'" width="'+(bx[2]+8)+'" height="'+(bx[3]+8)+'" rx="8" fill="none" stroke="'+HL+'" stroke-width="3"/>'
+  +'<circle class="rip" cx="'+tx+'" cy="'+ty+'" r="14" fill="none" stroke="'+HL+'" stroke-width="3"/>'
+  +'<g class="cur" style="--fx:'+p[0]+'px;--fy:'+p[1]+'px;--tx:'+tx+'px;--ty:'+ty+'px"><path d="M0 0l0 18l5-4l4 8l3-1.5l-4-8l6 0z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></g></svg>';
+}
+function screenHtml(id){
+ if(!SCREENS[id])return "";
+ const n=SCREENS[id]().length;
+ return '<figure class="scr" data-sid="'+esc(id)+'" data-i="0"><div class="scrh"><b>▶ Watch it done</b><span>'+(n>1?n+' screens, playing on their own. Hover to pause, or use ‹ › to step through.':'One screen.')+'</span></div><div class="scrv"></div><figcaption><div class="scrc"></div><div class="scrnw"><span class="scrnl">Step through the screens</span><div class="scrn"></div></div><small>Illustration, not a screenshot. Your screen may look a little different.</small></figcaption></figure>';
+}
+function scrShow(fig,i){
+ const frs=SCREENS[fig.dataset.sid]();i=(i+frs.length)%frs.length;
+ const prev=fig._pt;const fr=frs[i];
+ fig.querySelector(".scrv").innerHTML=scrFrame(fr,prev);
+ const r=fr.f(),bx=r.b[fr.hit]||[SW/2,SH/2,10,10];fig._pt=[bx[0]+bx[2]-10,bx[1]+bx[3]-6];
+ fig.dataset.i=i;fig._t=Date.now();
+ fig.querySelector(".scrc").innerHTML='<b>'+(frs.length>1?(i+1)+' of '+frs.length+'. ':'')+'</b>'+esc(fr.c);
+ fig.querySelector(".scrn").innerHTML=frs.length>1?'<button class="sb" data-d="-1" aria-label="Previous picture">‹</button>'+frs.map((_,j)=>'<button class="sd'+(j===i?' on':'')+'" data-j="'+j+'" aria-label="Picture '+(j+1)+'"></button>').join("")+'<button class="sb" data-d="1" aria-label="Next picture">›</button><button class="sb pz" aria-label="'+(fig._pause?"Play":"Pause")+'">'+(fig._pause?"▶":"❚❚")+'</button>':'';
+}
+function scrInit(){document.querySelectorAll("figure.scr").forEach(f=>{f._pause=matchMedia("(prefers-reduced-motion:reduce)").matches;scrShow(f,0)})}
+setInterval(()=>{const now=Date.now();document.querySelectorAll("figure.scr").forEach(f=>{if(!f._t||f._pause||f.offsetParent===null)return;if(f.matches(":hover")){f._t=now;return}if(now-f._t<4500)return;const n=SCREENS[f.dataset.sid]().length;if(n>1)scrShow(f,+f.dataset.i+1)})},250);
+document.addEventListener("click",e=>{const f=e.target.closest("figure.scr");if(!f)return;const b=e.target.closest("button");if(!b)return;
+ if(b.classList.contains("pz")){f._pause=!f._pause;scrShow(f,+f.dataset.i);return}
+ f._pause=true;if(b.dataset.j!=null)scrShow(f,+b.dataset.j);else scrShow(f,+f.dataset.i+(+b.dataset.d))});
+
+SCREENS.dl=()=>[].concat(SCREENS["2.9"]().slice(0,2),SCREENS["2.10"]().slice(0,1),SCREENS["2.11"]());
+SCREENS["gp-rule"]=()=>[].concat(SCREENS["3-1A.4"](),SCREENS["3-1A.5"]());
+SCREENS["gp-reg"]=()=>[].concat(SCREENS["4-1A.1"](),SCREENS["4-1A.2"]());
+SCREENS["ga-add"]=()=>[].concat(SCREENS["3-3.2"](),SCREENS["3-3.5"](),SCREENS["3-3.6"]());
+document.addEventListener("click",e=>{
+ const c=e.target.closest(".cpb,code.cp");if(c){copyText(COPY[+c.dataset.i]);return}
+ const opt=e.target.closest(".opt");if(opt){const k=opt.dataset.k,v=opt.dataset.v;pick[k]=v;if(k==="mgr"){pick.os=v==="gad"?"gad":null;pick.tool=null;pick.browser=v==="gad"?"chrome":null;pick.mode=null}if(k==="os"){pick.tool=null;pick.browser=pick.os==="win"?null:"chrome";pick.mode=null}if(k==="tool"||k==="browser"){pick.mode=null}route();const f=document.querySelector('.opt[data-k="'+k+'"][data-v="'+v+'"]');if(f)f.focus();return}
+ if(e.target.id==="go"){S.path=pick.os==="win"?pick.tool:pick.os==="mac"?"MAC":"GA";S.browser=pick.browser;S.mode=pick.mode;save();applyMode();if(location.hash==="#m1"){window.scrollTo(0,0);route()}else location.hash="m1";return}
+ if(e.target.id==="again"){S.path=null;S.browser=null;save();location.hash="path";return}
+ if(e.target.id==="nextbr"){S.browser=S.browser==="chrome"?"edge":"chrome";save();location.hash="m1";return}
+ if(e.target.closest("#mstepb")){const hd=document.querySelector("header.top");hd.classList.toggle("open");e.target.closest("#mstepb").setAttribute("aria-expanded",String(hd.classList.contains("open")));return}
+ if(e.target.id==="reset"||e.target.id==="startover"){if(!e.target.dataset.arm){e.target.dataset.arm=1;e.target.textContent="Click again to clear everything";e.target.classList.add("warn");return}S={path:null,browser:null,done:{},passes:[]};save();location.hash="overview";route();return}
+ const b=e.target.closest(".card button");if(!b)return;
+ const cd=b.closest(".card"),m=cd.dataset.m,id=cd.dataset.id,k=pkey();S.done[k]=S.done[k]||{};
+ if(b.dataset.act==="pick"){S.ext=S.ext||{};S.ext[k]=b.dataset.v;Object.keys(S.done[k]).forEach(x=>{if(x!==m+":"+id&&x.startsWith("m2:")&&!/:(test|clash)$/.test(x))delete S.done[k][x]});}
+ if(b.dataset.act==="ok"||b.dataset.act==="undo"||b.dataset.act==="pick"){const gt=S.path==="MAC"?"mac":"win";if(b.dataset.act!=="undo"){S.done[k][m+":"+id]=true;if(m==="m1"&&id==="file"){S.dl=S.dl||{};if(!S.dl[gt])S.dl[gt]=k}}else{delete S.done[k][m+":"+id];if(id==="clash"&&S.ext)delete S.ext[k];S.passes=S.passes.filter(x=>x!==passLabel());if(m==="m1"&&id==="file"&&S.dl&&S.dl[gt]===k)delete S.dl[gt]}save();route();const nw=document.querySelector(".card.now");if(nw){nw.focus({preventScroll:true});nw.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"center"})}return}
+ if(b.dataset.act==="top"){const hb=cd.querySelector(".howbox"),hw=cd.querySelector('[data-act="how"]');hb.hidden=true;hw.textContent="Show me how";hw.setAttribute("aria-expanded","false");cd.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});hw.focus({preventScroll:true});return}
+ const box=cd.querySelector(b.dataset.act==="how"?".howbox":".help");if(!box)return;box.hidden=!box.hidden;b.setAttribute("aria-expanded",String(!box.hidden));if(b.dataset.act==="fix"&&!box.hidden)box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+ if(b.dataset.act==="how"){b.textContent=box.hidden?"Show me how":"Hide steps";if(!box.hidden){const f=box.querySelector("figure.scr");if(f&&!f._init){f._init=1;f._pause=matchMedia("(prefers-reduced-motion:reduce)").matches;scrShow(f,0)}}}
+});
+window.addEventListener("hashchange",()=>{window.scrollTo(0,0);route()});
+route();
+document.getElementById("rail").addEventListener("scroll",()=>drawProg(),{passive:true});
+
+}
+</script>
+</body>
+</html>
