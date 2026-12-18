@@ -364,6 +364,24 @@ nav.rail a.lock{opacity:.5}
 .sart .k2inst{animation:s2i 4.5s infinite both}
 @keyframes s2i{0%,57%{opacity:0;transform:scale(.55)}61%{opacity:1;transform:scale(1.1)}64%,93%{opacity:1;transform:scale(1)}98%,100%{opacity:0;transform:scale(.55)}}
 @media (prefers-reduced-motion:reduce){.k2rule,.k2logo,.k2req,.sart .k2rule,.sart .k2logo,.sart .k2req{animation:none!important;opacity:0}.k2l2,.sart .k2l2{animation:none!important;opacity:.6}.k2store,.sart .k2store{animation:none!important;transform:none}.k2inst,.sart .k2inst{animation:none!important;opacity:1;transform:none}}
+
+/* Mobile: compact header that hides on scroll down, larger tap targets */
+@media(max-width:600px){
+.test{font-size:12px;padding:5px 12px}
+header.top{transition:transform .25s ease}
+header.top.away{transform:translateY(-100%)}
+.bar{padding:8px 16px;gap:8px 10px}
+.brand .bt small{display:none}
+.startover{order:2;margin-left:auto;min-height:40px;font-size:12.5px;padding:6px 12px}
+.chip{order:3;flex:1 1 100%;margin-left:0;justify-content:flex-start;min-width:0}
+.chip:empty{display:none}
+.chip > *{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+#mstep{padding:0 16px 6px}
+#mstepb{min-height:40px}
+.cpb{min-height:34px;padding:6px 14px;font-size:13px}
+pre{-webkit-overflow-scrolling:touch}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){header.top{transition:none}}
 </style>
 </head>
 <body>
@@ -976,6 +994,11 @@ route();
 document.getElementById("rail").addEventListener("scroll",()=>drawProg(),{passive:true});
 
 }
+</script>
+<script>
+(()=>{const hd=document.querySelector("header.top"),mq=matchMedia("(max-width:600px)");let y=scrollY;
+addEventListener("scroll",()=>{const n=scrollY;if(!mq.matches||hd.classList.contains("open")||n<140){hd.classList.remove("away")}else if(n>y+6){hd.classList.add("away")}else if(n<y-6){hd.classList.remove("away")}y=n},{passive:true});
+addEventListener("hashchange",()=>hd.classList.remove("away"));})();
 </script>
 </body>
 </html>
